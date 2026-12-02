@@ -92,13 +92,10 @@ const excludes = visible(quoteExcludes, SHOW_DRAFTS);
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
   }
   .box {
-    padding: var(--space-5);
+    padding: clamp(var(--space-5), 4vw, var(--space-7));
     background: var(--color-carta);
-    border-radius: var(--radius-m);
-    border-top: 6px solid var(--color-terracotta);
-  }
-  .box--out {
-    border-top-color: var(--color-carbone);
+    border-radius: var(--radius-l);
+    box-shadow: var(--shadow-card);
   }
   .minus-list {
     list-style: none;

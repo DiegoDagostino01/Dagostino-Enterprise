@@ -10,6 +10,7 @@ const MARKERS = [
   'RECENSIONE DI ESEMPIO',
   'CREDENZIALE DI ESEMPIO',
   'Segnaposto',
+  'Foto da inserire',
   'Da confermare',
   'Solo sviluppo',
   '/__dev/',

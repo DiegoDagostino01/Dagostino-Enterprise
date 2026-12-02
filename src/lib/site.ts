@@ -10,8 +10,8 @@ export const hasGallery = publicProjects.length > 0;
 
 export const serviceLinks = services.map((s) => ({ href: servicePath(s), label: s.title, short: s.navLabel }));
 
-export const mainLinks = [
-  { href: '/servizi/', label: 'Servizi' },
+/** Links after "Servizi" (which is rendered as a dropdown with the three services). */
+export const pageLinks = [
   ...(hasGallery ? [{ href: '/lavori-realizzati/', label: 'Lavori realizzati' }] : []),
   { href: '/come-lavoriamo/', label: 'Come lavoriamo' },
   { href: '/zona-di-intervento/', label: 'Zona di intervento' },

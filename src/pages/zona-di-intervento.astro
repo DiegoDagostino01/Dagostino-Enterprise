@@ -76,12 +76,12 @@ const { coverage, base } = business;
   }
   .outer {
     inset: 0;
-    border: 3px dashed var(--color-terracotta);
-    background: radial-gradient(circle, rgb(180 83 47 / 0.08), transparent 70%);
+    border: 1.5px dashed #8b8f92;
+    background: var(--color-carta);
   }
   .inner {
-    inset: 38%;
-    background: var(--pattern-brick) 0 0 / 24px 14px, var(--color-calce);
+    inset: 30%;
+    background: var(--color-calce-2);
   }
   .center {
     position: absolute;
@@ -91,8 +91,8 @@ const { coverage, base } = business;
     background: var(--color-carbone);
     color: var(--color-on-dark);
     padding: var(--space-1) var(--space-3);
-    border-radius: var(--radius-s);
-    font: 700 var(--text-sm) var(--font-display);
+    border-radius: var(--radius-pill);
+    font: 600 var(--text-sm) var(--font-display);
   }
   .label {
     position: absolute;
@@ -101,8 +101,8 @@ const { coverage, base } = business;
     transform: translateY(-50%);
     background: var(--color-calce);
     padding: 0 var(--space-2);
-    font: 760 var(--text-lg) var(--font-display);
-    color: var(--color-terracotta-strong);
+    border-radius: var(--radius-pill);
+    font: 700 var(--text-lg) var(--font-display);
   }
   figcaption {
     margin-top: var(--space-3);

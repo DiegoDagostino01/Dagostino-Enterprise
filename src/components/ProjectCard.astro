@@ -34,14 +34,14 @@ const cover = project.images.find((i) => i.stage === 'dopo') ?? project.images[0
     display: flex;
     flex-direction: column;
     background: var(--color-carta);
-    border-radius: var(--radius-m);
+    border-radius: var(--radius-l);
     box-shadow: var(--shadow-card);
     overflow: hidden;
     transition: transform 0.2s, box-shadow 0.2s;
   }
   .project-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 1px 0 var(--color-sabbia), 0 18px 36px -20px rgb(42 46 48 / 0.55);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-float);
   }
   .project-card :global(.photo) {
     border-radius: 0;
@@ -50,18 +50,22 @@ const cover = project.images.find((i) => i.stage === 'dopo') ?? project.images[0
     display: flex;
     flex-direction: column;
     flex: 1;
-    padding: var(--space-5);
+    padding: var(--space-6);
   }
   .meta {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
+    color: var(--color-carbone-soft);
     gap: var(--space-2) var(--space-3);
     font-size: var(--text-sm);
     margin-bottom: var(--space-2);
   }
   .cat {
     font-weight: 700;
-    color: var(--color-terracotta-strong);
+    font-size: var(--text-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
   }
   .loc::before {
     content: '';
@@ -100,8 +104,7 @@ const cover = project.images.find((i) => i.stage === 'dopo') ?? project.images[0
   }
   .more {
     font-family: var(--font-display);
-    font-weight: 650;
-    color: var(--color-terracotta-strong);
+    font-weight: 600;
   }
   .project-card:hover .more {
     text-decoration: underline;

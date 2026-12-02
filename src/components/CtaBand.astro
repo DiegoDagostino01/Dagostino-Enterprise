@@ -16,45 +16,42 @@ const {
 const href = tipo ? `/contatti/?tipo=${encodeURIComponent(tipo)}#preventivo` : QUOTE_HREF;
 ---
 
-<section class="cta section--dark on-dark" aria-labelledby="cta-title">
-  <div class="wrap inner">
-    <div>
-      <h2 id="cta-title">{title}</h2>
-      <p>{text}</p>
+<section class="cta-section" aria-labelledby="cta-title">
+  <div class="wrap">
+    <div class="panel on-dark">
+      <div class="text">
+        <h2 id="cta-title">{title}</h2>
+        <p>{text}</p>
+      </div>
+      <a class="button button--light" href={href}>{QUOTE_LABEL} <span class="arrow" aria-hidden="true">→</span></a>
     </div>
-    <a class="button" href={href}>{QUOTE_LABEL} <span class="arrow" aria-hidden="true">→</span></a>
   </div>
 </section>
 
 <style>
-  .cta {
+  .cta-section {
+    padding-block: var(--space-section);
+  }
+  .panel {
     position: relative;
     overflow: hidden;
-    padding-block: var(--space-8);
-  }
-  .cta::after {
-    content: '';
-    position: absolute;
-    right: -4rem;
-    bottom: -2rem;
-    width: 22rem;
-    height: 16rem;
-    border-radius: var(--radius-arch);
-    background: var(--pattern-brick) 0 0 / 48px 28px, var(--color-carbone);
-    opacity: 0.22;
-    pointer-events: none;
-  }
-  .inner {
-    position: relative;
-    z-index: 1;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: var(--space-5);
+    gap: var(--space-6);
+    padding: clamp(var(--space-6), 5vw, var(--space-8));
+    border-radius: var(--radius-l);
+    background:
+      radial-gradient(70% 140% at 100% 0%, #3d4448 0%, transparent 60%),
+      var(--color-carbone);
+    color: var(--color-on-dark);
   }
-  .inner > div {
+  .text {
     max-width: 38rem;
+  }
+  h2 {
+    margin-bottom: var(--space-3);
   }
   p {
     color: var(--color-on-dark-soft);

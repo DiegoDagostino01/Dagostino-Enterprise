@@ -4,25 +4,25 @@ import { QUOTE_HREF } from '../lib/site.ts';
 import { business } from '../config/business.ts';
 ---
 
-<form class="starter" action={QUOTE_HREF} method="get" data-quote-starter aria-labelledby="starter-title">
+<form class="starter on-light" action={QUOTE_HREF} method="get" data-quote-starter aria-labelledby="starter-title">
   <h2 id="starter-title">Parlaci del tuo lavoro</h2>
   <p class="intro">Inizia da qui: tipo di lavoro e località. Il resto lo completi nel modulo di richiesta.</p>
   <!-- Fields deliberately have no "name": values travel via sessionStorage, never in the URL. -->
-  <div class="row">
-    <div class="field">
-      <label for="starter-tipo">Tipo di lavoro</label>
+  <div class="field">
+    <label for="starter-tipo">Tipo di lavoro</label>
+    <div class="select-wrap">
       <select id="starter-tipo">
         <option value="">Scegli…</option>
         {JOB_TYPES.map((j) => <option value={j.id}>{j.label}</option>)}
       </select>
     </div>
-    <div class="field">
-      <label for="starter-localita">Comune o CAP</label>
-      <input id="starter-localita" type="text" autocomplete="address-level2" inputmode="text" maxlength="60" placeholder="es. Anzio o 00042" />
-    </div>
-    <button class="button" type="submit">Richiedi un preventivo <span class="arrow" aria-hidden="true">→</span></button>
   </div>
-  <p class="note">Lavoriamo ad {business.coverage.label}: la copertura della tua zona te la confermiamo dopo la richiesta.</p>
+  <div class="field">
+    <label for="starter-localita">Comune o CAP</label>
+    <input id="starter-localita" type="text" autocomplete="address-level2" maxlength="60" placeholder="es. Anzio o 00042" />
+  </div>
+  <button class="button submit" type="submit">Richiedi un preventivo <span class="arrow" aria-hidden="true">→</span></button>
+  <p class="note">Lavoriamo ad {business.coverage.label}. La copertura della tua zona te la confermiamo dopo la richiesta.</p>
 </form>
 
 <script>
@@ -45,34 +45,33 @@ import { business } from '../config/business.ts';
 <style>
   .starter {
     background: var(--color-carta);
-    border-radius: var(--radius-m);
-    box-shadow: var(--shadow-card);
-    padding: var(--space-5) var(--space-5) var(--space-4);
-    border-top: 6px solid var(--color-terracotta);
+    color: var(--color-carbone);
+    border-radius: var(--radius-l);
+    box-shadow: var(--shadow-float);
+    padding: clamp(var(--space-5), 3vw, var(--space-7));
   }
   h2 {
     font-size: var(--text-xl);
-    margin-bottom: var(--space-1);
+    margin-bottom: var(--space-2);
   }
   .intro {
     color: var(--color-carbone-soft);
+    font-size: var(--text-sm);
+    margin-bottom: var(--space-5);
   }
-  .row {
-    display: grid;
-    gap: 0 var(--space-4);
-    align-items: end;
+  .field {
+    margin-bottom: var(--space-4);
   }
-  @media (min-width: 48em) {
-    .row {
-      grid-template-columns: 1.1fr 1fr auto;
-    }
-    .row .button {
-      margin-bottom: var(--space-5);
-    }
+  .submit {
+    width: 100%;
+    margin-top: var(--space-2);
+    padding-inline: var(--space-4);
+    white-space: nowrap;
   }
   .note {
-    font-size: var(--text-sm);
+    font-size: var(--text-xs);
     color: var(--color-carbone-soft);
-    margin: var(--space-3) 0 0;
+    text-align: center;
+    margin: var(--space-4) 0 0;
   }
 </style>

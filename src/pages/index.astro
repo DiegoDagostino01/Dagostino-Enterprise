@@ -7,12 +7,14 @@ import ProcessSteps from '../components/ProcessSteps.astro';
 import Credentials from '../components/Credentials.astro';
 import ReviewQuote from '../components/ReviewQuote.astro';
 import CtaBand from '../components/CtaBand.astro';
+import DraftBadge from '../components/DraftBadge.astro';
 import { business } from '../config/business.ts';
 import { services } from '../content/services.ts';
+import { media, type SitePhoto } from '../content/media.ts';
 import { reviews, credentials } from '../content/proof.ts';
 import { visible } from '../lib/publish.ts';
 import { SHOW_DRAFTS } from '../lib/env.ts';
-import { publicProjects, hasGallery, QUOTE_HREF, QUOTE_LABEL } from '../lib/site.ts';
+import { publicProjects, hasGallery, contactChannels, QUOTE_HREF, QUOTE_LABEL } from '../lib/site.ts';
 import { businessJsonLd } from '../lib/seo.ts';
 
 // Editable homepage copy
@@ -20,16 +22,25 @@ const copy = {
   h1: 'Lavori edili e murature ad Anzio',
   intro:
     'Posa di mattoni e laterizi, murature interne ed esterne e lavori edili generali. Operiamo ad Anzio e nelle località entro 40 km.',
+  facts: [`Sede ad ${business.base.label}`, `Lavori entro ${business.coverage.radiusKm} km da ${business.base.locality}`, 'Preventivo scritto prima di iniziare'],
 };
 
-const heroImage = publicProjects
+// Hero photo: dedicated hero photo, otherwise the "after" photo of the first approved project.
+const projectPhoto = publicProjects
   .filter((p) => p.status === 'approved')
   .flatMap((p) => p.images)
   .find((i) => i.src && i.stage === 'dopo');
+const fromProject: SitePhoto | null = projectPhoto?.src
+  ? { src: projectPhoto.src, alt: projectPhoto.alt, width: projectPhoto.width ?? 1600, height: projectPhoto.height ?? 1067, status: 'approved' }
+  : null;
+const heroCandidate = media.hero ?? fromProject;
+const heroPhoto = heroCandidate && (heroCandidate.status === 'approved' || SHOW_DRAFTS) ? heroCandidate : null;
+
 const selected = publicProjects.slice(0, 3);
 const publicReviews = visible(reviews, SHOW_DRAFTS);
 const publicCredentials = visible(credentials, SHOW_DRAFTS);
 const hasProof = publicReviews.length > 0 || publicCredentials.length > 0;
+const phone = contactChannels.find((c) => c.kind === 'telefono');
 const jsonLd = businessJsonLd(business, Astro.site?.origin ?? null);
 ---
 
@@ -38,42 +49,52 @@ const jsonLd = businessJsonLd(business, Astro.site?.origin ?? null);
   description="Posa di mattoni e laterizi, murature interne ed esterne e lavori edili generali ad Anzio (RM) e nelle località entro 40 km. Richiedi un preventivo."
   jsonLd={jsonLd}
 >
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow reveal">Impresa edile · {business.base.label}</p>
-        <h1 class="reveal" style="--i:1">{copy.h1}</h1>
-        <p class="lead reveal" style="--i:2">{copy.intro}</p>
-        <a class="button reveal" style="--i:3" href={QUOTE_HREF}>{QUOTE_LABEL} <span class="arrow" aria-hidden="true">→</span></a>
-      </div>
+  <section class="hero-section">
+    <div class="hero on-dark">
       {
-        heroImage?.src ? (
-          <figure class="hero-photo">
-            <img src={heroImage.src} alt={heroImage.alt} width={heroImage.width} height={heroImage.height} />
-          </figure>
-        ) : (
-          <div class="hero-art" aria-hidden="true">
-            <div class="pediment"></div>
-            <div class="arch-wall">
-              <div class="opening"></div>
-            </div>
-          </div>
+        heroPhoto && (
+          <img
+            class="hero-photo"
+            src={heroPhoto.src}
+            alt={heroPhoto.alt}
+            width={heroPhoto.width}
+            height={heroPhoto.height}
+            fetchpriority="high"
+            decoding="async"
+          />
         )
       }
-    </div>
-    <div class="wrap starter-wrap">
-      <QuoteStarter />
+      <div class="hero-shade" aria-hidden="true"></div>
+
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow reveal">{business.name}</p>
+          <h1 class="reveal" style="--i:1">{copy.h1}</h1>
+          <p class="lead reveal" style="--i:2">{copy.intro}</p>
+          <ul class="facts reveal" style="--i:3">
+            {copy.facts.map((f) => <li>{f}</li>)}
+          </ul>
+          <div class="hero-actions reveal" style="--i:4">
+            <a class="button button--light" href={QUOTE_HREF}>{QUOTE_LABEL} <span class="arrow" aria-hidden="true">→</span></a>
+            {phone && <p class="call">Preferisci parlarne? <a href={phone.href}>Chiama {phone.display}</a></p>}
+          </div>
+        </div>
+        <div class="hero-card reveal" style="--i:3">
+          <QuoteStarter />
+        </div>
+      </div>
+      {!heroPhoto && SHOW_DRAFTS && <p class="hero-dev-note"><DraftBadge label="Foto da inserire" /> foto orizzontale di un lavoro finito</p>}
     </div>
   </section>
 
   <section class="section" aria-labelledby="servizi-title">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head section-head--center">
         <div>
           <p class="eyebrow">Servizi</p>
-          <h2 id="servizi-title">Tre modi in cui possiamo aiutarti</h2>
+          <h2 id="servizi-title">Cosa facciamo</h2>
+          <p class="lead">Tre servizi, ognuno con la sua pagina: cosa comprende, cosa inviarci e come procediamo.</p>
         </div>
-        <a class="link-arrow" href="/servizi/">Tutti i servizi</a>
       </div>
       <ul class="service-grid" role="list">
         {services.map((s, i) => <li><ServiceCard service={s} index={i} /></li>)}
@@ -83,7 +104,7 @@ const jsonLd = businessJsonLd(business, Astro.site?.origin ?? null);
 
   {
     selected.length > 0 && (
-      <section class="section section--alt" aria-labelledby="lavori-title">
+      <section class="section section--white" aria-labelledby="lavori-title">
         <div class="wrap">
           <div class="section-head">
             <div>
@@ -98,13 +119,13 @@ const jsonLd = businessJsonLd(business, Astro.site?.origin ?? null);
     )
   }
 
-  <section class="section" aria-labelledby="come-title">
+  <section class="section section--alt" aria-labelledby="come-title">
     <div class="wrap">
       <div class="section-head">
         <div>
           <p class="eyebrow">Come lavoriamo</p>
           <h2 id="come-title">Dalla richiesta al preventivo scritto</h2>
-          <p>Cosa succede dopo che ci scrivi, e come si gestiscono modifiche e imprevisti.</p>
+          <p class="lead">Cosa succede dopo che ci scrivi, e come si gestiscono modifiche e imprevisti.</p>
         </div>
         <a class="link-arrow" href="/come-lavoriamo/">Come lavoriamo</a>
       </div>
@@ -114,7 +135,7 @@ const jsonLd = businessJsonLd(business, Astro.site?.origin ?? null);
 
   {
     hasProof && (
-      <section class="section section--alt" aria-labelledby="garanzie-title">
+      <section class="section" aria-labelledby="garanzie-title">
         <div class="wrap">
           <div class="section-head">
             <div>
@@ -138,21 +159,22 @@ const jsonLd = businessJsonLd(business, Astro.site?.origin ?? null);
     )
   }
 
-  <section class="section area" aria-labelledby="zona-title">
-    <div class="wrap area-grid">
-      <div>
-        <p class="eyebrow">Zona di intervento</p>
-        <h2 id="zona-title">{business.coverage.label}</h2>
-        <p>
-          La nostra base è ad {business.base.label}. Lavoriamo nelle località entro {business.coverage.radiusKm} km: indicaci il comune o il CAP
-          del lavoro e ti confermiamo se rientra nella zona.
-        </p>
-        <a class="link-arrow" href="/zona-di-intervento/">Dettagli sulla zona di intervento</a>
-      </div>
-      <div class="radius" aria-hidden="true">
-        <span class="ring r3"></span><span class="ring r2"></span><span class="ring r1"></span>
-        <span class="pin">{business.base.locality}</span>
-        <span class="km">{business.coverage.radiusKm} km</span>
+  <section class="section area-section" aria-labelledby="zona-title">
+    <div class="wrap">
+      <div class="area">
+        <div>
+          <p class="eyebrow">Zona di intervento</p>
+          <h2 id="zona-title">{business.coverage.label}</h2>
+          <p class="lead">
+            La nostra base è ad {business.base.label}. Indicaci il comune o il CAP del lavoro e ti confermiamo se rientra nella zona.
+          </p>
+          <a class="link-arrow" href="/zona-di-intervento/">Dettagli sulla zona di intervento</a>
+        </div>
+        <div class="radius" aria-hidden="true">
+          <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span>
+          <span class="pin">{business.base.locality}</span>
+          <span class="km">{business.coverage.radiusKm} km</span>
+        </div>
       </div>
     </div>
   </section>
@@ -161,119 +183,138 @@ const jsonLd = businessJsonLd(business, Astro.site?.origin ?? null);
 </Base>
 
 <style>
-  .hero {
-    position: relative;
-    padding-top: var(--space-7);
-    background:
-      radial-gradient(120% 80% at 100% 0%, rgb(180 83 47 / 0.1), transparent 60%),
-      var(--color-calce);
+  /* ---------- Hero ---------- */
+  .hero-section {
+    padding: var(--space-4) var(--space-4) 0;
   }
-  .hero-grid {
-    display: grid;
-    gap: var(--space-6);
-    align-items: end;
-  }
-  @media (min-width: 56em) {
-    .hero-grid {
-      grid-template-columns: 1.35fr 1fr;
+  @media (min-width: 48em) {
+    .hero-section {
+      padding: var(--space-5) var(--space-5) 0;
     }
   }
-  .hero h1 {
-    max-width: 14ch;
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    max-width: 92rem;
+    margin-inline: auto;
+    border-radius: var(--radius-l);
+    background:
+      radial-gradient(60% 90% at 85% 15%, #454c50 0%, transparent 65%),
+      radial-gradient(50% 70% at 10% 100%, #31373a 0%, transparent 70%),
+      linear-gradient(125deg, #1c1f21, #2a2f32);
+    color: var(--color-on-dark);
   }
-  .hero .lead {
-    margin-bottom: var(--space-6);
+  /* Very faint brick texture when there is no photo */
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--pattern-brick) 0 0 / 64px 37px;
+    opacity: 0.022;
   }
   .hero-photo {
-    margin: 0;
-    border-radius: var(--radius-arch);
-    overflow: hidden;
-    aspect-ratio: 4 / 5;
-  }
-  .hero-photo img {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
-  .hero-art {
+  .hero-shade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, rgb(28 31 33 / 0.92) 0%, rgb(28 31 33 / 0.75) 45%, rgb(28 31 33 / 0.15) 100%);
+  }
+  .hero:not(:has(.hero-photo)) .hero-shade {
     display: none;
   }
-  @media (min-width: 56em) {
-    .hero-art {
-      display: block;
-      justify-self: center;
-      width: min(100%, 22rem);
-      margin-bottom: calc(-1 * var(--space-6));
+  .hero-dev-note {
+    margin: 0;
+    padding: 0 var(--gutter) var(--space-5);
+    text-align: right;
+  }
+  @media (min-width: 60em) {
+    .hero-dev-note {
+      position: absolute;
+      right: var(--space-5);
+      bottom: var(--space-4);
+      padding: 0;
     }
   }
-  .pediment {
-    height: 5.5rem;
-    margin-inline: -1.25rem;
-    background: var(--color-carbone);
-    clip-path: polygon(50% 0, 100% 78%, 100% 100%, 0 100%, 0 78%);
+  .hero-dev-note {
+    font-size: var(--text-xs);
+    color: var(--color-on-dark-soft);
   }
-  .arch-wall {
-    position: relative;
-    height: 17rem;
-    margin-top: 0.6rem;
-    background: var(--pattern-brick) 0 0 / 48px 28px, var(--color-calce);
+  .hero-grid {
+    display: grid;
+    gap: var(--space-7);
+    align-items: center;
+    max-width: calc(var(--width-content) + 2 * var(--gutter));
+    margin-inline: auto;
+    padding: clamp(var(--space-7), 8vw, var(--space-9)) var(--gutter);
   }
-  .opening {
-    position: absolute;
-    left: 25%;
-    right: 25%;
-    top: 30%;
-    bottom: 0;
+  @media (min-width: 60em) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1.25fr) minmax(20rem, 0.85fr);
+      gap: var(--space-8);
+    }
   }
-  /* Voussoirs: radial joints around the arch, like the logo. */
-  .opening::before,
-  .opening::after {
+  .hero-copy .eyebrow {
+    color: var(--color-on-dark-soft);
+  }
+  .hero h1 {
+    max-width: 14ch;
+    margin-bottom: var(--space-5);
+  }
+  .hero .lead {
+    margin-bottom: var(--space-5);
+  }
+  .facts {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-2);
+    margin-bottom: var(--space-6);
+  }
+  .facts li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .facts li::before {
     content: '';
-    position: absolute;
-    border-radius: var(--radius-arch);
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    background: #9fd3a6;
+    mask: var(--icon-check) center / contain no-repeat;
   }
-  .opening::before {
-    inset: -1.5rem -1.5rem 0;
-    background: repeating-conic-gradient(from -90deg at 50% 100%, var(--color-terracotta) 0 16.5deg, var(--color-calce) 16.5deg 18deg);
-    box-shadow: 0 0 0 0.4rem var(--color-calce);
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4) var(--space-5);
   }
-  .opening::after {
-    inset: 0;
-    background: var(--color-calce);
+  .call {
+    margin: 0;
+    font-size: var(--text-sm);
+    font-weight: 700;
   }
-  @media (prefers-reduced-motion: no-preference) {
-    .arch-wall {
-      animation: build 1.1s cubic-bezier(0.3, 0.7, 0.2, 1) both 0.15s;
-    }
-    .pediment {
-      animation: rise 0.7s cubic-bezier(0.3, 0.7, 0.2, 1) both 0.9s;
-    }
-    @keyframes build {
-      from {
-        clip-path: inset(100% 0 0 0);
-      }
-      to {
-        clip-path: inset(0 0 0 0);
-      }
-    }
-  }
-  .starter-wrap {
-    position: relative;
-    z-index: 2;
-    margin-top: var(--space-6);
-    margin-bottom: calc(-1 * var(--space-7));
-  }
-  .hero + .section {
-    padding-top: calc(var(--space-7) + var(--space-8));
+  .call a {
+    color: var(--color-on-dark);
   }
 
+  /* ---------- Sections ---------- */
   .service-grid {
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
-    gap: var(--space-5);
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: var(--space-6);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
   }
 
   .reviews {
@@ -287,37 +328,46 @@ const jsonLd = businessJsonLd(business, Astro.site?.origin ?? null);
     margin-top: var(--space-3);
   }
 
-  .area-grid {
+  .area {
     display: grid;
-    gap: var(--space-6);
+    gap: var(--space-7);
     align-items: center;
+    padding: clamp(var(--space-6), 5vw, var(--space-8));
+    background: var(--color-carta);
+    border-radius: var(--radius-l);
+    box-shadow: var(--shadow-card);
   }
   @media (min-width: 48em) {
-    .area-grid {
-      grid-template-columns: 1.2fr 1fr;
+    .area {
+      grid-template-columns: 1.3fr 1fr;
     }
+  }
+  .area-section {
+    padding-bottom: 0;
   }
   .radius {
     position: relative;
     aspect-ratio: 1;
-    width: min(100%, 20rem);
+    width: min(100%, 18rem);
     justify-self: center;
   }
   .ring {
     position: absolute;
     border-radius: 50%;
-    border: 2px dashed var(--color-terracotta);
+  }
+  .r1 {
     inset: 0;
+    background: var(--color-calce);
+    border: 1.5px dashed #8b8f92;
   }
-  .ring.r2 {
-    inset: 18%;
-    border-style: solid;
-    border-color: var(--color-sabbia);
+  .r2 {
+    inset: 22%;
+    background: var(--color-calce-2);
   }
-  .ring.r1 {
-    inset: 36%;
-    border: 0;
-    background: var(--pattern-brick) 0 0 / 24px 14px, var(--color-calce);
+  .r3 {
+    inset: 42%;
+    background: var(--color-terracotta);
+    opacity: 0.18;
   }
   .pin {
     position: absolute;
@@ -327,16 +377,16 @@ const jsonLd = businessJsonLd(business, Astro.site?.origin ?? null);
     padding: var(--space-1) var(--space-3);
     background: var(--color-carbone);
     color: var(--color-on-dark);
-    font: 700 var(--text-sm) var(--font-display);
-    border-radius: var(--radius-s);
+    font: 600 var(--text-sm) var(--font-display);
+    border-radius: var(--radius-pill);
   }
   .km {
     position: absolute;
-    right: 4%;
-    top: 8%;
-    font: 760 var(--text-lg) var(--font-display);
-    color: var(--color-terracotta-strong);
-    background: var(--color-calce);
+    right: 6%;
+    top: 6%;
     padding: 0 var(--space-2);
+    background: var(--color-carta);
+    border-radius: var(--radius-pill);
+    font: 700 var(--text-base) var(--font-display);
   }
 </style>

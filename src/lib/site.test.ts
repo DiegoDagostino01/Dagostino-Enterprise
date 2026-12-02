@@ -6,6 +6,8 @@ import { businessJsonLd, canonicalUrl, resolveSiteUrl } from './seo.ts';
 import { business } from '../config/business.ts';
 import { projects } from '../content/projects.ts';
 import { reviews, credentials } from '../content/proof.ts';
+import { media } from '../content/media.ts';
+import { services } from '../content/services.ts';
 
 test('drafts are hidden unless explicitly shown', () => {
   const items = [{ status: 'approved' as const, id: 1 }, { status: 'draft' as const, id: 2 }];
@@ -110,4 +112,14 @@ test('content rules: approved projects use real photos and approved proof links 
     assert.ok(c.appliesTo.trim(), `credential ${c.id} must say which work it applies to`);
   }
   assert.equal(new Set(projects.map((p) => p.slug)).size, projects.length, 'duplicate project slugs');
+});
+
+test('content rules: site photo slots are complete and match real services', () => {
+  const slugs = new Set(services.map((s) => s.slug));
+  for (const key of Object.keys(media.services)) assert.ok(slugs.has(key), `media.services has unknown service "${key}"`);
+  const photos = [media.hero, ...Object.values(media.services)].filter((p) => p !== null);
+  for (const p of photos) {
+    assert.match(p.src, /^\/(foto|lavori)\//, `${p.src} must live in public/foto/ or public/lavori/`);
+    assert.ok(p.alt.trim() && p.width > 0 && p.height > 0, `${p.src} needs alt text and dimensions`);
+  }
 });

@@ -49,10 +49,12 @@ const requirePrivacy = Boolean(privacyUrl);
           <div class="cols">
             <div class="field">
               <label for="f-tipo">Tipo di lavoro</label>
-              <select id="f-tipo" name="tipo" required aria-describedby="e-tipo">
-                <option value="">Scegli…</option>
-                {JOB_TYPES.map((j) => <option value={j.id}>{j.label}</option>)}
-              </select>
+              <div class="select-wrap">
+                <select id="f-tipo" name="tipo" required aria-describedby="e-tipo">
+                  <option value="">Scegli…</option>
+                  {JOB_TYPES.map((j) => <option value={j.id}>{j.label}</option>)}
+                </select>
+              </div>
               <p class="field-error" id="e-tipo"></p>
             </div>
 
@@ -278,10 +280,9 @@ const requirePrivacy = Boolean(privacyUrl);
 <style>
   .enquiry {
     background: var(--color-carta);
-    border-radius: var(--radius-m);
+    border-radius: var(--radius-l);
     box-shadow: var(--shadow-card);
     padding: clamp(var(--space-5), 4vw, var(--space-7));
-    border-top: 6px solid var(--color-terracotta);
   }
   .enquiry:focus {
     outline: none;
@@ -302,8 +303,8 @@ const requirePrivacy = Boolean(privacyUrl);
   }
   .photos-note {
     background: var(--color-calce);
-    padding: var(--space-3) var(--space-4);
-    border-left: 4px solid var(--color-terracotta);
+    padding: var(--space-4) var(--space-5);
+    border-radius: var(--radius-m);
   }
   fieldset {
     border: 0;
@@ -330,7 +331,7 @@ const requirePrivacy = Boolean(privacyUrl);
   .choice input {
     width: 1.35rem;
     height: 1.35rem;
-    accent-color: var(--color-terracotta-strong);
+    accent-color: var(--color-carbone);
     margin: 0;
   }
   .choice input[aria-invalid='true'] {
@@ -361,11 +362,11 @@ const requirePrivacy = Boolean(privacyUrl);
     }
   }
   .error-summary {
-    border: 3px solid var(--color-error);
+    border: 2px solid var(--color-error);
     background: var(--color-error-bg);
-    padding: var(--space-4) var(--space-5);
+    padding: var(--space-5);
     margin-bottom: var(--space-5);
-    border-radius: var(--radius-s);
+    border-radius: var(--radius-m);
   }
   .error-summary h3 {
     font-size: var(--text-lg);
@@ -381,19 +382,17 @@ const requirePrivacy = Boolean(privacyUrl);
     font-weight: 700;
   }
   .result {
-    padding: var(--space-5);
-    border-radius: var(--radius-s);
+    padding: var(--space-6);
+    border-radius: var(--radius-m);
   }
   .result--ok {
     background: var(--color-success-bg);
-    border-left: 6px solid var(--color-success);
   }
   .result--ok h3 {
     color: var(--color-success);
   }
   .result--fail {
     background: var(--color-error-bg);
-    border-left: 6px solid var(--color-error);
     margin-top: var(--space-5);
   }
   .result--fail h3 {
@@ -402,20 +401,21 @@ const requirePrivacy = Boolean(privacyUrl);
   .prefill-note {
     background: var(--color-calce);
     padding: var(--space-3) var(--space-4);
-    border-radius: var(--radius-s);
+    border-radius: var(--radius-m);
     font-size: var(--text-sm);
   }
   .dev-note {
     background: var(--color-draft-bg);
     color: var(--color-draft);
     border: 1px dashed var(--color-draft);
-    padding: var(--space-3);
+    border-radius: var(--radius-m);
+    padding: var(--space-3) var(--space-4);
     font-size: var(--text-sm);
   }
   .unavailable {
     background: var(--color-calce);
-    padding: var(--space-5);
-    border-left: 6px solid var(--color-carbone);
+    padding: var(--space-6);
+    border-radius: var(--radius-m);
   }
   .unavailable p:last-child {
     margin: 0;

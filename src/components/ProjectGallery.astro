@@ -64,27 +64,34 @@ const showFilters = filters && categories.length > 1;
   .filters {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-2);
-    margin-bottom: var(--space-6);
+    justify-content: center;
+    gap: var(--space-3);
+    margin: 0 auto var(--space-7);
+    max-width: 48rem;
   }
   .filters[hidden] {
     display: none;
   }
   .filters button {
-    min-height: 44px;
-    padding: var(--space-2) var(--space-4);
-    border: 2px solid var(--color-carbone);
-    border-radius: 999px;
-    background: transparent;
+    min-height: 46px;
+    padding: var(--space-2) var(--space-5);
+    border: 1.5px solid var(--color-carbone);
+    border-radius: var(--radius-pill);
+    background: var(--color-carta);
     color: var(--color-carbone);
-    font: 600 var(--text-sm) var(--font-display);
+    font: 500 var(--text-base) var(--font-body);
     cursor: pointer;
+    transition: background-color 0.15s, color 0.15s;
   }
   .filters button:hover {
     background: var(--color-calce-2);
   }
   .filters button[aria-pressed='true'] {
     background: var(--color-carbone);
+    color: var(--color-on-dark);
+  }
+  .filters button[aria-pressed='true'] .count {
+    background: rgb(255 255 255 / 0.18);
     color: var(--color-on-dark);
   }
   .count {
@@ -103,7 +110,7 @@ const showFilters = filters && categories.length > 1;
     margin: 0;
     padding: 0;
     display: grid;
-    gap: var(--space-5);
+    gap: var(--space-6);
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
   }
   .cards > li {

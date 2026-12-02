@@ -13,6 +13,17 @@ Italian website for D'Agostino Enterprise LTD, a general building contractor bas
   Atkinson Hyperlegible (body, chosen for legibility).
 - No analytics, maps, embeds or other third-party integrations.
 
+## Design
+
+- **Palette:** charcoal (from the logo) and warm stone/off-white neutrals lead. Terracotta from the logo appears only as
+  a small accent (eyebrow dots, the top edge of the mobile menu). All colours, radii, spacing and shadows are tokens in
+  [src/styles/tokens.css](src/styles/tokens.css).
+- **Shape and space:** large rounded panels (28 px), pill buttons and filters, generous section spacing.
+- **Homepage hero:** full-width rounded panel with the quote starter card on top. With a real photo it shows the photo
+  under a dark gradient; without one it is a clean charcoal panel (no placeholder in production).
+- **Navigation:** desktop (from 80em/1280 px) has a "Servizi" dropdown with the three services; below that a
+  hamburger opens a dropdown card: Home, Servizi with the three services indented, the other pages and the quote button.
+
 ## Run locally
 
 ```bash
@@ -48,6 +59,7 @@ Every claim carries `status: 'approved' | 'draft'`.
 | Homepage H1 and intro | `copy` object at the top of [src/pages/index.astro](src/pages/index.astro) |
 | Service copy, offer lists (per-item `status`), "cosa inviarci", materials explanations | [src/content/services.ts](src/content/services.ts) |
 | "Come lavoriamo" steps, quote includes/excludes, changes policy | [src/content/process.ts](src/content/process.ts) |
+| Hero and service photos (company's own photos only) | [src/content/media.ts](src/content/media.ts) + files in `public/foto/` |
 | Projects / case studies (brief, challenge, work, result, locality, photos) | [src/content/projects.ts](src/content/projects.ts) + photos in `public/lavori/<slug>/` |
 | Reviews (linked to a project) and credentials (tied to the work they cover) | [src/content/proof.ts](src/content/proof.ts) |
 | Colours, spacing, type scale | [src/styles/tokens.css](src/styles/tokens.css) |
@@ -64,6 +76,13 @@ mark, never part of the artwork. After replacing the master file, regenerate wit
 pip install pillow
 python scripts/optimise-logo.py
 ```
+
+### Adding hero and service photos
+
+1. Put the photos in `public/foto/` (landscape; hero at least 2000 px wide, services at least 1200 px).
+2. Fill the matching slot in `src/content/media.ts` with `src`, `alt`, `width`, `height`, `status: 'approved'`.
+3. Until a slot is filled, `npm run dev` shows a "Foto da inserire" placeholder and production shows a clean
+   photo-free design (the hero also falls back to the "dopo" photo of the first approved project).
 
 ### Adding a real project
 
@@ -109,10 +128,10 @@ non-scale diagram on purpose).
 
 ## Accessibility
 
-Target: WCAG 2.2 AA. Checked so far: keyboard navigation (skip link, mobile menu with Escape and focus return,
+Target: WCAG 2.2 AA. Checked so far: keyboard navigation (skip link, mobile menu and Servizi dropdown with Escape and focus return,
 gallery filter buttons with `aria-pressed` and a live count, form error summary focus), visible focus rings,
-no horizontal scroll at 320/375 px, 44-48 px touch targets, reduced-motion support, and token contrast
-(all text pairs at least 4.5:1, for example terracotta text 5.6:1 and button text 6.4:1). This is not a compliance
+no horizontal scroll at 320/375/768/1024 px, 44-48 px touch targets, reduced-motion support, and token contrast
+(all text pairs at least 4.5:1, for example secondary text 6.4:1 and button text 14.9:1; input borders 3.3:1). This is not a compliance
 claim: a manual audit with screen readers (NVDA/VoiceOver) is still needed before launch.
 
 ## Owner checklist (Cosa deve confermare il titolare prima del lancio)
@@ -130,6 +149,7 @@ claim: a manual audit with screen readers (NVDA/VoiceOver) is still needed befor
       surveys or fixed prices unless confirmed.
 - [ ] Whether business/trade clients (Imprese) are served. If yes, with distinct content, a separate route can be added.
 - [ ] Real projects with client consent, photos and approved locality
+- [ ] Hero and service photos (own photos only) in `src/content/media.ts`
 - [ ] Reviews with client consent; insurance/registrations/guarantees with proof
 
 **Before collecting enquiries**
@@ -141,7 +161,7 @@ claim: a manual audit with screen readers (NVDA/VoiceOver) is still needed befor
 
 ```
 src/config/business.ts      business facts (single source of truth)
-src/content/*.ts            services, process, projects, reviews/credentials
+src/content/*.ts            services, process, projects, reviews/credentials, site photos (media.ts)
 src/lib/                    publishing rules, validation, SEO helpers, navigation (+ tests)
 src/components/             header, footer, quote starter, enquiry form, gallery, cards…
 src/layouts/Base.astro      HTML shell, meta, favicon, dev banner

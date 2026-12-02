@@ -9,7 +9,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "Assets" / "Logo.png"
 OUT = ROOT / "public" / "brand"
-BG = (244, 239, 232, 255)  # --color-calce token (src/styles/tokens.css), used where a solid background is required
+BG = (247, 245, 241, 255)  # --color-calce token (src/styles/tokens.css), used where a solid background is required
 
 OUT.mkdir(parents=True, exist_ok=True)
 im = Image.open(SRC).convert("RGBA")

@@ -1,14 +1,13 @@
 ---
 import Logo from './Logo.astro';
 import { business } from '../config/business.ts';
-import { mainLinks, serviceLinks, contactChannels } from '../lib/site.ts';
+import { pageLinks, serviceLinks, contactChannels } from '../lib/site.ts';
 
 const year = new Date().getFullYear();
 const { legal, privacy, contact } = business;
 ---
 
 <footer class="site-footer on-dark">
-  <div class="course" aria-hidden="true"></div>
   <div class="wrap grid">
     <div class="about">
       <a class="brand" href="/">
@@ -26,7 +25,7 @@ const { legal, privacy, contact } = business;
 
     <nav aria-label="Sito">
       <h2>Sito</h2>
-      <ul>{mainLinks.filter((l) => l.href !== '/servizi/').map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+      <ul>{pageLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
     </nav>
 
     {
@@ -62,13 +61,10 @@ const { legal, privacy, contact } = business;
     color: var(--color-on-dark-soft);
     font-size: var(--text-sm);
   }
-  .site-footer .course {
-    background-color: var(--color-carbone);
-  }
   .grid {
     display: grid;
     gap: var(--space-6);
-    padding-block: var(--space-7) var(--space-6);
+    padding-block: var(--space-8) var(--space-6);
     grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
   }
   .about {

@@ -11,6 +11,7 @@ import { visible } from '../../lib/publish.ts';
 import { SHOW_DRAFTS } from '../../lib/env.ts';
 import { publicProjects, hasGallery, QUOTE_LABEL } from '../../lib/site.ts';
 import { business } from '../../config/business.ts';
+import { media } from '../../content/media.ts';
 
 export const getStaticPaths = (() =>
   services.map((service) => ({ params: { slug: service.slug }, props: { service } }))) satisfies GetStaticPaths;
@@ -27,7 +28,7 @@ const [lead, ...moreIntro] = service.intro;
 ---
 
 <Base title={service.metaTitle} description={service.metaDescription}>
-  <PageHero eyebrow={`Servizio 0${index + 1}`} title={service.title} lead={lead} crumbs={[{ href: '/servizi/', label: 'Servizi' }]}>
+  <PageHero eyebrow={`Servizio 0${index + 1}`} title={service.title} lead={lead} crumbs={[{ href: '/servizi/', label: 'Servizi' }]} photo={media.services[service.slug] ?? null} photoLabel={service.title}>
     {moreIntro.map((p) => <p class="prose">{p}</p>)}
     <div class="hero-actions">
       <a class="button" href={quoteHref}>{QUOTE_LABEL} <span class="arrow" aria-hidden="true">→</span></a>
@@ -81,19 +82,21 @@ const [lead, ...moreIntro] = service.intro;
     })
   }
 
-  <section class="section section--dark on-dark knowledge" aria-labelledby="t-knowledge">
+  <section class="section knowledge-section" aria-labelledby="t-knowledge">
     <div class="wrap">
-      <h2 id="t-knowledge">{service.knowledge.title}</h2>
-      <dl>
-        {
-          service.knowledge.items.map((k) => (
-            <div>
-              <dt>{k.term}</dt>
-              <dd>{k.text}</dd>
-            </div>
-          ))
-        }
-      </dl>
+      <div class="knowledge on-dark">
+        <h2 id="t-knowledge">{service.knowledge.title}</h2>
+        <dl>
+          {
+            service.knowledge.items.map((k) => (
+              <div>
+                <dt>{k.term}</dt>
+                <dd>{k.text}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
     </div>
   </section>
 
@@ -157,11 +160,11 @@ const [lead, ...moreIntro] = service.intro;
     margin-top: var(--space-5);
   }
   .distinction {
-    margin-top: var(--space-7);
-    padding: var(--space-5) var(--space-6);
+    margin-top: var(--space-6);
+    padding: clamp(var(--space-5), 4vw, var(--space-7));
     background: var(--color-carta);
-    border-left: 6px solid var(--color-terracotta);
-    border-radius: var(--radius-s);
+    border-radius: var(--radius-l);
+    box-shadow: var(--shadow-card);
   }
   .distinction h2 {
     font-size: var(--text-xl);
@@ -185,23 +188,37 @@ const [lead, ...moreIntro] = service.intro;
   }
   .note {
     margin-top: var(--space-5);
-    padding: var(--space-4);
+    padding: var(--space-4) var(--space-5);
     background: var(--color-calce-2);
-    border-radius: var(--radius-s);
+    border-radius: var(--radius-m);
     font-size: var(--text-sm);
   }
   .section--alt .note {
     background: var(--color-carta);
   }
+  .knowledge-section {
+    padding-block: 0;
+  }
+  .knowledge {
+    padding: clamp(var(--space-6), 5vw, var(--space-8));
+    border-radius: var(--radius-l);
+    background:
+      radial-gradient(60% 120% at 100% 0%, #3d4448 0%, transparent 60%),
+      var(--color-carbone);
+    color: var(--color-on-dark);
+  }
+  .knowledge h2 {
+    margin-bottom: var(--space-6);
+  }
   .knowledge dl {
     display: grid;
-    gap: var(--space-5) var(--space-6);
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: var(--space-6);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
     margin: 0;
   }
   .knowledge dl > div {
-    border-top: 3px solid var(--color-terracotta);
-    padding-top: var(--space-3);
+    border-top: 1px solid rgb(247 245 241 / 0.2);
+    padding-top: var(--space-4);
   }
   .knowledge dt {
     font: 700 var(--text-lg) var(--font-display);
@@ -227,9 +244,10 @@ const [lead, ...moreIntro] = service.intro;
   .others li {
     display: grid;
     gap: var(--space-1);
-    padding: var(--space-4);
-    background: var(--color-calce-2);
-    border-radius: var(--radius-s);
+    padding: var(--space-5);
+    background: var(--color-carta);
+    border-radius: var(--radius-m);
+    box-shadow: var(--shadow-card);
   }
   .others a {
     font: 700 var(--text-lg) var(--font-display);
