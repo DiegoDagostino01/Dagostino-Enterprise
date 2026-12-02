@@ -10,12 +10,12 @@ import { contactChannels } from '../lib/site.ts';
 
 <Base
   title="Contatti e richiesta di preventivo"
-  description={`Richiedi un preventivo a ${business.name}: tipo di lavoro, comune o CAP e una breve descrizione. Zona: ${business.coverage.label}.`}
+  description={`Richieda un preventivo a ${business.name} indicando tipo di lavoro, comune o CAP e una breve descrizione. Zona: ${business.coverage.label}.`}
 >
   <PageHero
     eyebrow="Contatti"
-    title="Richiedi un preventivo"
-    lead="Indica il tipo di lavoro, il comune o il CAP e descrivi brevemente cosa va fatto. Ti ricontattiamo per i dettagli."
+    title="Richieda un preventivo"
+    lead="Indichi il tipo di lavoro, il comune o il CAP e descriva brevemente l’intervento. La ricontatteremo per definire i dettagli."
   />
 
   <section class="section">
@@ -27,10 +27,10 @@ import { contactChannels } from '../lib/site.ts';
           {processSteps.slice(0, 4).map((s) => <li><strong>{s.title}.</strong> {s.text}</li>)}
         </ol>
         <div class="where">
-          <h3>Dove lavoriamo</h3>
+          <h3>Zona di intervento</h3>
           <p>
-            Sede ad {business.base.label}. Lavoriamo ad {business.coverage.label}: la copertura della tua zona viene confermata dopo la
-            richiesta. <a href="/zona-di-intervento/">Dettagli</a>
+            Sede ad {business.base.label}. Operiamo ad {business.base.locality} e nelle località entro {business.coverage.radiusKm} km: la copertura della Sua zona viene confermata dopo la
+            richiesta. <a href="/zona-di-intervento/">Maggiori dettagli</a>
           </p>
         </div>
         {

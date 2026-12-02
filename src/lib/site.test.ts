@@ -122,4 +122,13 @@ test('content rules: site photo slots are complete and match real services', () 
     assert.match(p.src, /^\/(foto|lavori)\//, `${p.src} must live in public/foto/ or public/lavori/`);
     assert.ok(p.alt.trim() && p.width > 0 && p.height > 0, `${p.src} needs alt text and dimensions`);
   }
+  for (const key of Object.keys(media.comparisons)) assert.ok(slugs.has(key), `media.comparisons has unknown service "${key}"`);
+  const approved = [
+    ...Object.values(media.comparisons).flat().filter((c) => c.status === 'approved').flatMap((c) => [c.before, c.after]),
+    ...media.gallery.filter((g) => g.status === 'approved'),
+  ];
+  for (const p of approved) {
+    assert.match(p.src ?? '', /^\/(foto|lavori)\//, `approved photo "${p.alt}" needs a real file in public/foto/ or public/lavori/`);
+    assert.ok(p.alt.trim() && !/Segnaposto/.test(p.alt), `${p.src} needs real alt text`);
+  }
 });

@@ -13,18 +13,18 @@ const excludes = visible(quoteExcludes, SHOW_DRAFTS);
 ---
 
 <Base
-  title="Come lavoriamo: richiesta, preventivo scritto e modifiche"
-  description="Cosa succede dopo la richiesta, cosa contiene il preventivo scritto e come si concordano modifiche e lavori extra."
+  title="Come lavoriamo: fasi, preventivo e varianti"
+  description="Che cosa avviene dopo la richiesta, che cosa contiene il preventivo scritto e come vengono concordate varianti e lavori aggiuntivi."
 >
   <PageHero
     eyebrow="Come lavoriamo"
     title="Come lavoriamo"
-    lead="Dalla prima richiesta al lavoro finito: cosa succede, cosa mettiamo per iscritto e come si gestiscono le modifiche."
+    lead="Dalla prima richiesta alla conclusione dei lavori: le varie fasi, ciò che mettiamo per iscritto e la gestione delle varianti."
   />
 
   <section class="section" aria-labelledby="t-steps">
     <div class="wrap narrow">
-      <h2 id="t-steps">I passaggi</h2>
+      <h2 id="t-steps">Le fasi</h2>
       <ProcessSteps />
     </div>
   </section>
@@ -37,7 +37,7 @@ const excludes = visible(quoteExcludes, SHOW_DRAFTS);
           <div class="quote-grid">
             {includes.length > 0 && (
               <div class="box">
-                <h3>Cosa indica</h3>
+                <h3>Che cosa comprende</h3>
                 <ul class="check-list">
                   {includes.map((q) => (
                     <li>
@@ -50,7 +50,7 @@ const excludes = visible(quoteExcludes, SHOW_DRAFTS);
             )}
             {excludes.length > 0 && (
               <div class="box box--out">
-                <h3>Cosa non comprende, se non scritto</h3>
+                <h3>Che cosa non comprende, salvo diversa indicazione</h3>
                 <ul class="minus-list">
                   {excludes.map((q) => (
                     <li>
@@ -64,8 +64,8 @@ const excludes = visible(quoteExcludes, SHOW_DRAFTS);
           </div>
         ) : (
           <p class="lead">
-            Il preventivo descrive per iscritto le lavorazioni concordate. Prima di accettarlo, chiedici di chiarire tutto quello che non ti
-            è chiaro, compreso cosa è incluso e cosa no.
+            Il preventivo descrive per iscritto le lavorazioni concordate. Prima di accettarlo, può chiederci di chiarire ogni aspetto che non
+            Le risulti chiaro, comprese le voci incluse ed escluse.
           </p>
         )
       }
@@ -74,7 +74,7 @@ const excludes = visible(quoteExcludes, SHOW_DRAFTS);
 
   <section class="section" aria-labelledby="t-changes">
     <div class="wrap narrow">
-      <h2 id="t-changes">Lavori extra, modifiche e imprevisti</h2>
+      <h2 id="t-changes">Lavori aggiuntivi, varianti e imprevisti</h2>
       {changesPolicy.map((p) => <p class="lead">{p}</p>)}
     </div>
   </section>

@@ -16,17 +16,17 @@ export const getStaticPaths = (() => (hasGallery ? [{ params: { index: undefined
 
 <Base
   title="Lavori realizzati"
-  description={`Lavori di posa di mattoni, murature e lavori edili realizzati ad ${business.coverage.label}: richiesta, lavoro svolto e risultato.`}
+  description={`Posa di mattoni, murature e lavori edili realizzati ad ${business.base.locality} e dintorni (entro ${business.coverage.radiusKm} km): richiesta del cliente, lavoro svolto e risultato.`}
 >
   <PageHero
     eyebrow="Lavori realizzati"
     title="Lavori realizzati"
-    lead="Per ogni lavoro trovi la località, cosa chiedeva il cliente, cosa abbiamo fatto e cosa è cambiato."
+    lead="Per ciascun lavoro sono indicati la località, la richiesta del cliente, gli interventi eseguiti e il risultato ottenuto."
   />
   <section class="section" aria-label="Elenco dei lavori">
     <div class="wrap">
       <ProjectGallery projects={publicProjects} filters headingLevel="h2" />
     </div>
   </section>
-  <CtaBand title="Hai un lavoro simile?" />
+  <CtaBand title="Ha in programma un lavoro simile?" />
 </Base>

@@ -5,24 +5,24 @@ import { business } from '../config/business.ts';
 ---
 
 <form class="starter on-light" action={QUOTE_HREF} method="get" data-quote-starter aria-labelledby="starter-title">
-  <h2 id="starter-title">Parlaci del tuo lavoro</h2>
-  <p class="intro">Inizia da qui: tipo di lavoro e località. Il resto lo completi nel modulo di richiesta.</p>
+  <h2 id="starter-title">Ci descriva il lavoro</h2>
+  <p class="intro">Inizi da qui indicando il tipo di lavoro e la località: completerà gli altri dati nel modulo di richiesta.</p>
   <!-- Fields deliberately have no "name": values travel via sessionStorage, never in the URL. -->
   <div class="field">
     <label for="starter-tipo">Tipo di lavoro</label>
     <div class="select-wrap">
       <select id="starter-tipo">
-        <option value="">Scegli…</option>
+        <option value="">Selezioni…</option>
         {JOB_TYPES.map((j) => <option value={j.id}>{j.label}</option>)}
       </select>
     </div>
   </div>
   <div class="field">
     <label for="starter-localita">Comune o CAP</label>
-    <input id="starter-localita" type="text" autocomplete="address-level2" maxlength="60" placeholder="es. Anzio o 00042" />
+    <input id="starter-localita" type="text" autocomplete="address-level2" maxlength="60" placeholder="ad es. Anzio o 00042" />
   </div>
-  <button class="button submit" type="submit">Richiedi un preventivo <span class="arrow" aria-hidden="true">→</span></button>
-  <p class="note">Lavoriamo ad {business.coverage.label}. La copertura della tua zona te la confermiamo dopo la richiesta.</p>
+  <button class="button submit" type="submit">Richieda un preventivo <span class="arrow" aria-hidden="true">→</span></button>
+  <p class="note">Operiamo ad {business.base.locality} e nelle località entro {business.coverage.radiusKm} km. La copertura della Sua zona Le sarà confermata dopo la richiesta.</p>
 </form>
 
 <script>

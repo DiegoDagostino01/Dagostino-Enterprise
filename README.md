@@ -1,7 +1,8 @@
 # Sito D'Agostino Enterprise LTD
 
 Italian website for D'Agostino Enterprise LTD, a general building contractor based in Anzio (RM), serving
-"Anzio e località entro 40 km". Primary journey: homepage → service or project → **Richiedi un preventivo**.
+"Anzio e località entro 40 km". Primary journey: homepage → service or project → **Richieda un preventivo**. All visitor-facing copy uses the formal register (“Lei”, with capitalised Le/La/Suo/Sua);
+the company speaks as “noi”.
 
 ## Stack and why
 
@@ -89,6 +90,8 @@ python scripts/optimise-logo.py
 1. Put the client-approved photos in `public/lavori/<slug>/` (own photos of that job only, never stock or generated).
 2. Add an entry in `src/content/projects.ts` with `status: 'approved'`, the locality the client agreed to show, a
    one-line `result`, and `images` with `src`, `alt`, `stage` (`prima`/`durante`/`dopo`), `width`, `height`.
+   If a project has both a `prima` and a `dopo` photo, the case-study page shows them as a draggable before/after
+   slider (`src/components/BeforeAfter.astro`); use the same framing and aspect ratio for both shots.
 3. Delete the `esempio-*` samples once real projects exist.
 4. `npm test` enforces: approved projects need real photos with alt text and no sample text; approved reviews must
    point to an approved project; credentials must say what work they apply to.
@@ -144,7 +147,7 @@ claim: a manual audit with screen readers (NVDA/VoiceOver) is still needed befor
 - [ ] How the 40 km is measured (road or straight line). No automatic checker until agreed.
 
 **Content**
-- [ ] Each offer item on the three service pages (`services.ts`): switch to `approved` or delete
+- [x] Each offer item on the three service pages (`services.ts`): confirmed by the owner, all set to `approved`
 - [ ] "Come lavoriamo": steps text, what the written quote includes/excludes, how changes are agreed. No free
       surveys or fixed prices unless confirmed.
 - [ ] Whether business/trade clients (Imprese) are served. If yes, with distinct content, a separate route can be added.

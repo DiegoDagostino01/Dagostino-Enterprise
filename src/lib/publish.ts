@@ -14,7 +14,7 @@ export function visible<T extends Publishable>(items: readonly T[], showDrafts: 
 }
 
 export const PROJECT_CATEGORIES = [
-  { id: 'posa-mattoni', label: 'Posa mattoni' },
+  { id: 'posa-mattoni', label: 'Posa di mattoni' },
   { id: 'murature-interne', label: 'Murature interne' },
   { id: 'murature-esterne', label: 'Murature esterne' },
   { id: 'lavori-edili', label: 'Lavori edili' },

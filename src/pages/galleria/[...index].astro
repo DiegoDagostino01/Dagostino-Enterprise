@@ -1,0 +1,185 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import PhotoFrame from '../../components/PhotoFrame.astro';
+import DraftBadge from '../../components/DraftBadge.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { PROJECT_CATEGORIES } from '../../lib/publish.ts';
+import { serviceForCategory, servicePath } from '../../content/services.ts';
+import { publicPhotos, hasPhotos } from '../../lib/site.ts';
+import { business } from '../../config/business.ts';
+
+// Generated only when at least one photo is publishable (same rule as /lavori-realizzati/).
+export const getStaticPaths = (() => (hasPhotos ? [{ params: { index: undefined } }] : [])) satisfies GetStaticPaths;
+
+const groups = PROJECT_CATEGORIES.map((c) => ({
+  ...c,
+  photos: publicPhotos.filter((p) => p.category === c.id),
+  service: serviceForCategory(c.id),
+})).filter((g) => g.photos.length > 0);
+---
+
+<Base
+  title="Galleria fotografica"
+  description={`Foto dei nostri cantieri ad ${business.coverage.label}: posa di mattoni, murature interne ed esterne e lavori edili.`}
+>
+  <PageHero
+    eyebrow="Galleria"
+    title="I nostri cantieri, in fotografia"
+    lead="Una selezione di immagini dei lavori eseguiti, suddivise per tipologia di intervento."
+  >
+    {publicPhotos.some((p) => p.status === 'draft') && <p><DraftBadge label="Esempio · solo sviluppo" /></p>}
+  </PageHero>
+
+  {
+    groups.length > 1 && (
+      <nav class="jump" aria-label="Tipologie di lavoro">
+        <ul class="wrap" role="list">
+          {groups.map((g) => (
+            <li>
+              <a href={`#${g.id}`}>
+                {g.label} <span class="count">{g.photos.length}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )
+  }
+
+  {
+    groups.map((g, i) => (
+      <section id={g.id} class:list={['section', 'group', { 'section--alt': i % 2 === 1 }]} aria-labelledby={`t-${g.id}`}>
+        <div class="wrap">
+          <header class="group-head">
+            <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <h2 id={`t-${g.id}`}>{g.label}</h2>
+            {g.service && (
+              <a class="link-arrow" href={servicePath(g.service)}>
+                Il servizio: {g.service.title}
+              </a>
+            )}
+          </header>
+          <ul class="grid" role="list">
+            {g.photos.map((p) => (
+              <li class:list={{ 'draft-block': p.status === 'draft' }}>
+                {p.src ? (
+                  <a href={p.src} aria-label={`${p.alt} (apre la foto a dimensione intera)`}>
+                    <PhotoFrame image={p} />
+                  </a>
+                ) : (
+                  <PhotoFrame image={p} />
+                )}
+                {p.caption && <p class="caption">{p.caption}</p>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    ))
+  }
+
+  <CtaBand title="Ha in mente un lavoro simile?" />
+</Base>
+
+<style>
+  .jump {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    margin-top: var(--space-6);
+    padding-block: var(--space-3);
+    background: color-mix(in srgb, var(--color-calce) 88%, transparent);
+    backdrop-filter: blur(8px);
+  }
+  .jump ul {
+    list-style: none;
+    display: flex;
+    gap: var(--space-2);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .jump a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 44px;
+    padding: var(--space-1) var(--space-4);
+    border: 1.5px solid var(--color-carbone);
+    border-radius: var(--radius-pill);
+    color: var(--color-carbone);
+    text-decoration: none;
+    white-space: nowrap;
+    font-weight: 700;
+    font-size: var(--text-sm);
+    transition: background-color 0.15s, color 0.15s;
+  }
+  .jump a:hover {
+    background: var(--color-carbone);
+    color: var(--color-on-dark);
+  }
+  .count {
+    font-weight: 400;
+    opacity: 0.7;
+  }
+  .group {
+    scroll-margin-top: 4.5rem;
+  }
+  .group-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2) var(--space-4);
+    margin-bottom: var(--space-6);
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid color-mix(in srgb, var(--color-carbone) 15%, transparent);
+  }
+  .group-head h2 {
+    margin: 0;
+    flex: 1;
+  }
+  .num {
+    font: 600 var(--text-sm) var(--font-display);
+    color: var(--color-terracotta);
+    font-variant-numeric: tabular-nums;
+  }
+  .grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-4);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  }
+  /* Lead photo of each group spans two tracks on wide screens. */
+  @media (min-width: 48em) {
+    .grid > li:first-child {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+    .grid > li:first-child :global(.photo) {
+      aspect-ratio: auto;
+      height: 100%;
+    }
+    .grid > li:first-child:has(.caption) {
+      display: grid;
+      grid-template-rows: 1fr auto;
+    }
+  }
+  .grid a {
+    display: block;
+    border-radius: var(--radius-m);
+  }
+  .grid :global(.photo img) {
+    transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .grid a:hover :global(.photo img) {
+    transform: scale(1.04);
+  }
+  .caption {
+    margin: var(--space-2) 0 0;
+    font-size: var(--text-sm);
+    color: var(--color-carbone-soft);
+  }
+</style>

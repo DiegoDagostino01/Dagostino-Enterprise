@@ -12,24 +12,24 @@ export interface ProcessStep {
 
 export const processSteps: ProcessStep[] = [
   {
-    title: 'Ci descrivi il lavoro',
-    text: 'Con il modulo indichi tipo di lavoro, comune o CAP e una breve descrizione. Foto e misure aiutano, ma per iniziare non sono obbligatorie.',
+    title: 'Ci descrive il lavoro',
+    text: 'Tramite il modulo indica il tipo di lavoro, il comune o il CAP e una breve descrizione. Fotografie e misure sono utili, ma non indispensabili per iniziare.',
   },
   {
     title: 'Verifichiamo zona e fattibilità',
-    text: 'Ti ricontattiamo per chiarire i dettagli e confermarti se la località rientra nella zona in cui lavoriamo.',
+    text: 'La ricontattiamo per approfondire i dettagli e confermarLe se la località rientra nella nostra zona di intervento.',
   },
   {
-    title: 'Sopralluogo, se serve',
-    text: 'Per molti lavori bisogna vedere il posto. Modalità ed eventuali costi del sopralluogo si concordano prima.',
+    title: 'Sopralluogo, se necessario',
+    text: 'Per molti lavori è necessario un sopralluogo. Modalità ed eventuali costi vengono concordati in anticipo.',
   },
   {
     title: 'Preventivo scritto',
-    text: 'Ricevi un preventivo scritto che descrive le lavorazioni. I lavori iniziano solo dopo la tua accettazione.',
+    text: 'Le inviamo un preventivo scritto con la descrizione delle lavorazioni. I lavori hanno inizio solo dopo la Sua accettazione.',
   },
   {
-    title: 'Lavori, modifiche e imprevisti',
-    text: 'Se durante il lavoro emerge un imprevisto o vuoi cambiare qualcosa, ti spieghiamo cosa cambia e quanto costa prima di procedere.',
+    title: 'Esecuzione, varianti e imprevisti',
+    text: 'Se durante i lavori emerge un imprevisto o desidera apportare modifiche, Le illustriamo le variazioni e i relativi costi prima di procedere.',
   },
 ];
 
@@ -39,7 +39,7 @@ export interface QuoteItem {
 }
 
 export const quoteIncludes: QuoteItem[] = [
-  { text: 'Descrizione delle lavorazioni, voce per voce', status: 'draft' },
+  { text: 'Descrizione dettagliata delle lavorazioni, voce per voce', status: 'draft' },
   { text: 'Materiali previsti', status: 'draft' },
   { text: 'Quantità o misure di riferimento', status: 'draft' },
   { text: 'Tempi indicativi di esecuzione', status: 'draft' },
@@ -47,12 +47,12 @@ export const quoteIncludes: QuoteItem[] = [
 ];
 
 export const quoteExcludes: QuoteItem[] = [
-  { text: 'Pratiche edilizie e compensi dei tecnici, se non indicati espressamente', status: 'draft' },
-  { text: 'Lavori di altre ditte non elencati nel preventivo', status: 'draft' },
-  { text: 'Opere che emergono solo a lavori iniziati, come murature nascoste danneggiate', status: 'draft' },
+  { text: 'Pratiche edilizie e onorari dei tecnici, salvo indicazione espressa', status: 'draft' },
+  { text: 'Lavori eseguiti da altre imprese e non elencati nel preventivo', status: 'draft' },
+  { text: 'Opere che emergono solo a lavori avviati, come murature nascoste danneggiate', status: 'draft' },
 ];
 
 export const changesPolicy: string[] = [
-  'Un preventivo descrive un lavoro preciso. Se a lavori iniziati emerge qualcosa che non si poteva vedere prima, o se decidi di cambiare una parte del lavoro, ti spieghiamo cosa cambia e quanto costa.',
-  'Si procede solo dopo il tuo accordo, meglio se per iscritto, così entrambi sapete cosa è stato concordato.',
+  'Il preventivo descrive un intervento ben definito. Se a lavori avviati emerge una situazione non visibile in precedenza, oppure se desidera modificare una parte del lavoro, Le illustriamo le variazioni e i relativi costi.',
+  'Procediamo solo dopo il Suo consenso, preferibilmente per iscritto, affinché entrambe le parti abbiano chiaro quanto concordato.',
 ];

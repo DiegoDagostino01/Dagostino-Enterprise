@@ -3,6 +3,7 @@ import type { GetStaticPaths } from 'astro';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import PhotoFrame from '../../components/PhotoFrame.astro';
+import BeforeAfter from '../../components/BeforeAfter.astro';
 import DraftBadge from '../../components/DraftBadge.astro';
 import ReviewQuote from '../../components/ReviewQuote.astro';
 import CtaBand from '../../components/CtaBand.astro';
@@ -22,8 +23,12 @@ interface Props {
 const { project } = Astro.props;
 const service = serviceForCategory(project.category);
 const projectReviews = visible(reviews, SHOW_DRAFTS).filter((r) => r.projectSlug === project.slug);
+const before = project.images.find((i) => i.stage === 'prima');
+const after = project.images.findLast((i) => i.stage === 'dopo');
+const pair = before && after ? { before, after } : null;
+const rest = pair ? project.images.filter((i) => i !== before && i !== after) : project.images;
 const stages = (['prima', 'durante', 'dopo'] as const)
-  .map((stage) => ({ stage, images: project.images.filter((i) => i.stage === stage) }))
+  .map((stage) => ({ stage, images: rest.filter((i) => i.stage === stage) }))
   .filter((g) => g.images.length > 0);
 const stageTitle = { prima: 'Prima', durante: 'Durante i lavori', dopo: 'A lavoro finito' };
 const others = publicProjects.filter((p) => p.slug !== project.slug).slice(0, 2);
@@ -55,7 +60,7 @@ const others = publicProjects.filter((p) => p.slug !== project.slug).slice(0, 2)
           <p>{project.brief}</p>
         </section>
         <section aria-labelledby="t-challenge">
-          <h2 id="t-challenge"><span class="k">02</span> La difficoltà</h2>
+          <h2 id="t-challenge"><span class="k">02</span> Le criticità</h2>
           <p>{project.challenge}</p>
         </section>
         <section aria-labelledby="t-work">
@@ -70,9 +75,15 @@ const others = publicProjects.filter((p) => p.slug !== project.slug).slice(0, 2)
       </div>
 
       {
-        stages.length > 0 && (
+        (pair || stages.length > 0) && (
           <section class="photos" aria-labelledby="t-photos">
             <h2 id="t-photos" class="visually-hidden">Foto del lavoro</h2>
+            {pair && (
+              <div class="stage-group">
+                <h3>Prima e dopo</h3>
+                <BeforeAfter before={pair.before} after={pair.after} />
+              </div>
+            )}
             {stages.map((g) => (
               <div class="stage-group">
                 <h3>{stageTitle[g.stage]}</h3>
@@ -105,7 +116,7 @@ const others = publicProjects.filter((p) => p.slug !== project.slug).slice(0, 2)
     )
   }
 
-  <CtaBand title="Hai un lavoro simile?" tipo={service?.jobType} />
+  <CtaBand title="Ha in programma un lavoro simile?" tipo={service?.jobType} />
 </Base>
 
 <style>

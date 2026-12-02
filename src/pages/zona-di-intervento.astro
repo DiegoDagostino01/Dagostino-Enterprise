@@ -9,23 +9,23 @@ const { coverage, base } = business;
 ---
 
 <Base
-  title="Zona di intervento: Anzio e località entro 40 km"
-  description={`Lavoriamo ad ${coverage.label}. Indica il comune o il CAP del lavoro: ti confermiamo se la zona è coperta.`}
+  title="Zona di intervento: entro 40 km da Anzio"
+  description={`Operiamo ad ${base.locality} e nelle località entro ${coverage.radiusKm} km. Ci indichi il comune o il CAP del luogo dei lavori: Le confermeremo se la zona è servita.`}
 >
-  <PageHero eyebrow="Zona di intervento" title={coverage.label} lead={`La nostra base è ad ${base.label}. Lavoriamo nelle località entro ${coverage.radiusKm} km.`} />
+  <PageHero eyebrow="Zona di intervento" title={coverage.label} lead={`La nostra sede è ad ${base.label}. Operiamo nelle località situate entro ${coverage.radiusKm} km.`} />
 
   <section class="section" aria-labelledby="t-how">
     <div class="wrap grid">
       <div class="prose">
-        <h2 id="t-how">Come sapere se la tua zona è coperta</h2>
+        <h2 id="t-how">Come verificare se la Sua zona è servita</h2>
         <ol class="how">
-          <li>Nel modulo di richiesta indica il <strong>comune o il CAP</strong> del lavoro.</li>
-          <li>Verifichiamo la distanza da {base.locality} e ti confermiamo se il lavoro rientra nella zona.</li>
-          <li>Se sei vicino al limite dei {coverage.radiusKm} km, scrivici comunque: ne parliamo.</li>
+          <li>Nel modulo di richiesta indichi il <strong>comune o il CAP</strong> del luogo dei lavori.</li>
+          <li>Verifichiamo la distanza da {base.locality} e Le confermiamo se l’intervento rientra nella zona.</li>
+          <li>Se la località si trova in prossimità del limite dei {coverage.radiusKm} km, ci contatti comunque: valuteremo insieme la richiesta.</li>
         </ol>
         <p>
-          La copertura viene sempre confermata dopo la richiesta, non in automatico. Per questo non trovi qui un elenco di comuni: preferiamo
-          verificare ogni caso.
+          La copertura viene sempre confermata dopo la richiesta, mai in modo automatico. Per questo motivo non riportiamo un elenco di comuni:
+          preferiamo valutare ogni caso singolarmente.
         </p>
         <a class="button" href={QUOTE_HREF}>{QUOTE_LABEL} <span class="arrow" aria-hidden="true">→</span></a>
       </div>
@@ -36,7 +36,7 @@ const { coverage, base } = business;
           <span class="center">{base.locality}</span>
           <span class="label">{coverage.radiusKm} km</span>
         </div>
-        <figcaption id="diagram-caption">Schema indicativo, non in scala: {coverage.radiusKm} km intorno a {base.locality}.</figcaption>
+        <figcaption id="diagram-caption">Schema indicativo, non in scala: raggio di {coverage.radiusKm} km da {base.locality}.</figcaption>
       </figure>
     </div>
   </section>

@@ -9,8 +9,8 @@ interface Props {
   tipo?: string;
 }
 const {
-  title = 'Hai un lavoro da fare?',
-  text = `Lavoriamo ad ${business.coverage.label}. Raccontaci il lavoro: la copertura della tua zona te la confermiamo dopo la richiesta.`,
+  title = 'Ha un lavoro da realizzare?',
+  text = `Operiamo ad ${business.base.locality} e nelle località entro ${business.coverage.radiusKm} km. Ci descriva il lavoro: la copertura della Sua zona Le sarà confermata dopo la richiesta.`,
   tipo,
 } = Astro.props;
 const href = tipo ? `/contatti/?tipo=${encodeURIComponent(tipo)}#preventivo` : QUOTE_HREF;

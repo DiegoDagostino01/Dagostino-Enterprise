@@ -7,7 +7,7 @@ export const JOB_TYPES = [
   { id: 'posa-mattoni', label: 'Posa di mattoni e laterizi' },
   { id: 'murature', label: 'Murature interne ed esterne' },
   { id: 'lavori-edili', label: 'Impresa edile e lavori generali' },
-  { id: 'altro', label: 'Altro o non sono sicuro' },
+  { id: 'altro', label: 'Altro / da definire' },
 ] as const;
 
 export type JobType = (typeof JOB_TYPES)[number]['id'];
@@ -93,34 +93,34 @@ export function validateEnquiry(
   const value = normaliseEnquiry(data);
   const errors: EnquiryErrors = {};
 
-  if (!isJobType(value.tipo)) errors.tipo = 'Scegli il tipo di lavoro.';
+  if (!isJobType(value.tipo)) errors.tipo = 'Selezioni il tipo di lavoro.';
 
-  if (!value.localita) errors.localita = 'Indica il comune o il CAP del lavoro.';
+  if (!value.localita) errors.localita = 'Indichi il comune o il CAP del luogo dei lavori.';
   else if (!isValidLocality(value.localita))
-    errors.localita = 'Scrivi il nome del comune oppure un CAP di 5 cifre.';
+    errors.localita = 'Inserisca il nome del comune oppure un CAP di 5 cifre.';
 
-  if (value.nome.length < 2) errors.nome = 'Indica il tuo nome.';
+  if (value.nome.length < 2) errors.nome = 'Indichi il Suo nome.';
   else if (value.nome.length > 80) errors.nome = 'Il nome è troppo lungo (massimo 80 caratteri).';
 
   if (value.contatto !== 'telefono' && value.contatto !== 'email') {
-    errors.contatto = 'Scegli come preferisci essere ricontattato.';
+    errors.contatto = 'Indichi come preferisce essere ricontattato.';
   } else if (value.contatto === 'telefono') {
-    if (!value.telefono) errors.telefono = 'Indica un numero di telefono.';
+    if (!value.telefono) errors.telefono = 'Indichi un numero di telefono.';
     else if (!isValidPhone(value.telefono))
-      errors.telefono = 'Controlla il numero: per esempio 333 123 4567 oppure 06 1234 5678.';
+      errors.telefono = 'Verifichi il numero inserito, ad esempio 333 123 4567 oppure 06 1234 5678.';
   } else if (!value.email) {
-    errors.email = "Indica un indirizzo email.";
+    errors.email = "Indichi un indirizzo email.";
   } else if (!isValidEmail(value.email)) {
-    errors.email = "Controlla l'indirizzo email: per esempio nome@esempio.it.";
+    errors.email = "Verifichi l'indirizzo email inserito, ad esempio nome@esempio.it.";
   }
 
   if (value.descrizione.length < DESCRIPTION_MIN)
-    errors.descrizione = `Descrivi il lavoro in almeno ${DESCRIPTION_MIN} caratteri.`;
+    errors.descrizione = `Descriva il lavoro in almeno ${DESCRIPTION_MIN} caratteri.`;
   else if (value.descrizione.length > DESCRIPTION_MAX)
     errors.descrizione = `La descrizione è troppo lunga (massimo ${DESCRIPTION_MAX} caratteri).`;
 
   if (options.requirePrivacy && !value.privacy)
-    errors.privacy = "Per inviare la richiesta conferma di aver letto l'informativa privacy.";
+    errors.privacy = "Per inviare la richiesta è necessario confermare di aver letto l'informativa sulla privacy.";
 
   const spam = value.sito.length > 0;
   return { ok: Object.keys(errors).length === 0, errors, spam, value };

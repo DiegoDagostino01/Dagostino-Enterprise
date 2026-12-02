@@ -1,14 +1,15 @@
 ---
 import type { ProjectImage } from '../content/projects.ts';
+import type { Photo } from '../content/media.ts';
 
 interface Props {
-  image: ProjectImage;
+  image: Photo & { stage?: ProjectImage['stage'] };
   showStage?: boolean;
   sizes?: string;
   eager?: boolean;
 }
 const { image, showStage = false, eager = false } = Astro.props;
-const stageLabel = { prima: 'Prima', durante: 'Durante', dopo: 'Dopo' }[image.stage];
+const stageLabel = image.stage && { prima: 'Prima', durante: 'Durante', dopo: 'Dopo' }[image.stage];
 ---
 
 <figure class="photo">
@@ -28,7 +29,7 @@ const stageLabel = { prima: 'Prima', durante: 'Durante', dopo: 'Dopo' }[image.st
       </div>
     )
   }
-  {showStage && <figcaption class="stage">{stageLabel}</figcaption>}
+  {showStage && stageLabel && <figcaption class="stage">{stageLabel}</figcaption>}
 </figure>
 
 <style>

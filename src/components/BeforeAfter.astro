@@ -1,0 +1,107 @@
+---
+import PhotoFrame from './PhotoFrame.astro';
+import type { Photo } from '../content/media.ts';
+
+interface Props {
+  before: Photo;
+  after: Photo;
+}
+const { before, after } = Astro.props;
+---
+
+<div class="ba" style="--pos: 50%" data-ba>
+  <PhotoFrame image={before} />
+  <div class="after"><PhotoFrame image={after} /></div>
+  <span class="tag tag--before" aria-hidden="true">Prima</span>
+  <span class="tag tag--after" aria-hidden="true">Dopo</span>
+  <span class="handle" aria-hidden="true"></span>
+  <input type="range" min="0" max="100" value="50" aria-label="Confronta prima e dopo" />
+</div>
+
+<script>
+  for (const ba of document.querySelectorAll<HTMLElement>('[data-ba]')) {
+    const input = ba.querySelector('input')!;
+    input.addEventListener('input', () => ba.style.setProperty('--pos', `${input.value}%`));
+  }
+</script>
+
+<style>
+  .ba {
+    position: relative;
+    border-radius: var(--radius-m);
+    overflow: hidden;
+    user-select: none;
+  }
+  .after {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 0 0 var(--pos));
+  }
+  .after :global(.photo) {
+    height: 100%;
+  }
+  /* Dev-only sample placeholders look identical; tint the "after" one so the slider is visible. */
+  .after :global(.placeholder) {
+    background: repeating-linear-gradient(45deg, #d9cfc2 0 12px, #e6ddd1 12px 24px);
+  }
+  .tag {
+    position: absolute;
+    top: var(--space-3);
+    padding: 0 var(--space-2);
+    background: var(--color-carbone);
+    color: var(--color-on-dark);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-radius: var(--radius-pill);
+    pointer-events: none;
+  }
+  .tag--before {
+    left: var(--space-3);
+  }
+  .tag--after {
+    right: var(--space-3);
+  }
+  .handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--pos);
+    width: 3px;
+    translate: -50% 0;
+    background: var(--color-carta);
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25);
+    pointer-events: none;
+  }
+  .handle::after {
+    content: '\2039\00a0\203A';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--color-carta);
+    color: var(--color-carbone);
+    box-shadow: var(--shadow-float);
+    font: 700 var(--text-lg) / 1 var(--font-display);
+  }
+  .ba:has(input:focus-visible) .handle::after {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+    touch-action: pan-y;
+  }
+</style>

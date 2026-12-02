@@ -22,7 +22,7 @@ const copy = {
   h1: 'Lavori edili e murature ad Anzio',
   intro:
     'Posa di mattoni e laterizi, murature interne ed esterne e lavori edili generali. Operiamo ad Anzio e nelle località entro 40 km.',
-  facts: [`Sede ad ${business.base.label}`, `Lavori entro ${business.coverage.radiusKm} km da ${business.base.locality}`, 'Preventivo scritto prima di iniziare'],
+  facts: [`Sede ad ${business.base.label}`, `Interventi entro ${business.coverage.radiusKm} km da ${business.base.locality}`, 'Preventivo scritto prima dell’avvio dei lavori'],
 };
 
 // Hero photo: dedicated hero photo, otherwise the "after" photo of the first approved project.
@@ -45,8 +45,8 @@ const jsonLd = businessJsonLd(business, Astro.site?.origin ?? null);
 ---
 
 <Base
-  title="Lavori edili e murature ad Anzio"
-  description="Posa di mattoni e laterizi, murature interne ed esterne e lavori edili generali ad Anzio (RM) e nelle località entro 40 km. Richiedi un preventivo."
+  title="Impresa edile e murature ad Anzio"
+  description="Impresa edile ad Anzio (RM): posa di mattoni e laterizi, murature interne ed esterne e lavori edili generali entro 40 km. Richieda un preventivo."
   jsonLd={jsonLd}
 >
   <section class="hero-section">
@@ -76,7 +76,7 @@ const jsonLd = businessJsonLd(business, Astro.site?.origin ?? null);
           </ul>
           <div class="hero-actions reveal" style="--i:4">
             <a class="button button--light" href={QUOTE_HREF}>{QUOTE_LABEL} <span class="arrow" aria-hidden="true">→</span></a>
-            {phone && <p class="call">Preferisci parlarne? <a href={phone.href}>Chiama {phone.display}</a></p>}
+            {phone && <p class="call">Preferisce un contatto telefonico? <a href={phone.href}>Chiami il {phone.display}</a></p>}
           </div>
         </div>
         <div class="hero-card reveal" style="--i:3">
@@ -92,8 +92,8 @@ const jsonLd = businessJsonLd(business, Astro.site?.origin ?? null);
       <div class="section-head section-head--center">
         <div>
           <p class="eyebrow">Servizi</p>
-          <h2 id="servizi-title">Cosa facciamo</h2>
-          <p class="lead">Tre servizi, ognuno con la sua pagina: cosa comprende, cosa inviarci e come procediamo.</p>
+          <h2 id="servizi-title">I nostri servizi</h2>
+          <p class="lead">Tre ambiti di intervento, ciascuno con una pagina dedicata: lavorazioni comprese, informazioni da inviarci e modalità operative.</p>
         </div>
       </div>
       <ul class="service-grid" role="list">
@@ -109,7 +109,7 @@ const jsonLd = businessJsonLd(business, Astro.site?.origin ?? null);
           <div class="section-head">
             <div>
               <p class="eyebrow">Lavori realizzati</p>
-              <h2 id="lavori-title">Alcuni lavori, con il risultato per il cliente</h2>
+              <h2 id="lavori-title">Alcuni lavori eseguiti e i risultati ottenuti</h2>
             </div>
             {hasGallery && <a class="link-arrow" href="/lavori-realizzati/">Tutti i lavori</a>}
           </div>
@@ -125,7 +125,7 @@ const jsonLd = businessJsonLd(business, Astro.site?.origin ?? null);
         <div>
           <p class="eyebrow">Come lavoriamo</p>
           <h2 id="come-title">Dalla richiesta al preventivo scritto</h2>
-          <p class="lead">Cosa succede dopo che ci scrivi, e come si gestiscono modifiche e imprevisti.</p>
+          <p class="lead">Che cosa avviene dopo la Sua richiesta e come vengono gestiti varianti e imprevisti.</p>
         </div>
         <a class="link-arrow" href="/come-lavoriamo/">Come lavoriamo</a>
       </div>
@@ -149,7 +149,7 @@ const jsonLd = businessJsonLd(business, Astro.site?.origin ?? null);
               {publicReviews.map((r) => (
                 <div>
                   <ReviewQuote review={r} />
-                  <a class="link-arrow" href={`/lavori-realizzati/${r.projectSlug}/`}>Il lavoro a cui si riferisce</a>
+                  <a class="link-arrow" href={`/lavori-realizzati/${r.projectSlug}/`}>Il lavoro a cui si riferisce la recensione</a>
                 </div>
               ))}
             </div>
@@ -166,7 +166,7 @@ const jsonLd = businessJsonLd(business, Astro.site?.origin ?? null);
           <p class="eyebrow">Zona di intervento</p>
           <h2 id="zona-title">{business.coverage.label}</h2>
           <p class="lead">
-            La nostra base è ad {business.base.label}. Indicaci il comune o il CAP del lavoro e ti confermiamo se rientra nella zona.
+            La nostra sede è ad {business.base.label}. Ci indichi il comune o il CAP del luogo dei lavori e Le confermeremo se rientra nella zona di intervento.
           </p>
           <a class="link-arrow" href="/zona-di-intervento/">Dettagli sulla zona di intervento</a>
         </div>

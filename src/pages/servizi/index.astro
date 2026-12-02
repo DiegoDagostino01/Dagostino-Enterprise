@@ -9,12 +9,12 @@ import { business } from '../../config/business.ts';
 
 <Base
   title="Servizi: posa di mattoni, murature e lavori edili"
-  description={`Posa di mattoni e laterizi, murature interne ed esterne e lavori edili generali ad ${business.coverage.label}.`}
+  description={`Impresa edile: posa di mattoni e laterizi, murature interne ed esterne e lavori edili generali ad ${business.base.locality} e nelle località entro ${business.coverage.radiusKm} km.`}
 >
   <PageHero
     eyebrow="Servizi"
-    title="Cosa facciamo"
-    lead="Tre servizi, con lo stesso approccio: capire bene il lavoro, dirti con chiarezza cosa seguiamo e metterlo per iscritto nel preventivo."
+    title="I nostri servizi"
+    lead="Tre ambiti di intervento con un unico metodo: comprendere a fondo il lavoro, indicarLe con chiarezza ciò che eseguiamo direttamente e riportarlo per iscritto nel preventivo."
   />
   <section class="section">
     <div class="wrap">
@@ -23,8 +23,8 @@ import { business } from '../../config/business.ts';
         {services.map((s, i) => <li><ServiceCard service={s} index={i} /></li>)}
       </ul>
       <p class="not-sure">
-        Non sai in quale categoria rientra il tuo lavoro? <a href="/contatti/#preventivo">Descrivilo nel modulo</a> scegliendo «Altro o non
-        sono sicuro».
+        Non è sicuro della categoria in cui rientra il Suo lavoro? <a href="/contatti/#preventivo">Lo descriva nel modulo</a> selezionando
+        «Altro / da definire».
       </p>
     </div>
   </section>

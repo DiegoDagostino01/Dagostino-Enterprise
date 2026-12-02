@@ -39,7 +39,7 @@ export interface Service {
 
 /** Shown on a service section in production when none of its offer items is confirmed yet. */
 export const OFFER_FALLBACK =
-  'Ogni lavoro è diverso: descrivici il tuo e ti diremo se rientra in quello che facciamo.';
+  'Ogni lavoro ha le sue specificità: ce lo descriva e Le diremo se rientra tra gli interventi che eseguiamo.';
 
 export const services: Service[] = [
   {
@@ -49,63 +49,63 @@ export const services: Service[] = [
     title: 'Posa di mattoni e laterizi',
     metaTitle: 'Posa di mattoni e laterizi ad Anzio',
     metaDescription:
-      "Posa di mattoni e blocchi in laterizio ad Anzio e nelle località entro 40 km. Cosa inviare per un preventivo e come procediamo.",
+      'Posa di mattoni e blocchi in laterizio ad Anzio e nelle località entro 40 km: lavorazioni eseguite, materiali e informazioni utili per il preventivo.',
     cardSummary:
-      'Murature in mattoni e blocchi di laterizio: materiale, malta, allineamenti e giunti scelti per il lavoro da fare.',
+      'Murature in mattoni e blocchi di laterizio: materiali, malte, allineamenti e giunti scelti in funzione dell’opera.',
     intro: [
-      'Posare mattoni è un mestiere a sé, con tecniche e attenzioni proprie. Per questo ha una pagina dedicata.',
-      'Qui trovi i lavori di posa che seguiamo, cosa conviene sapere sui materiali e cosa mandarci per iniziare.',
+      'La posa di mattoni è un mestiere a sé, con tecniche e accorgimenti propri: per questo le dedichiamo una pagina specifica.',
+      'Qui trova le lavorazioni di posa che eseguiamo, alcune indicazioni utili sui materiali e le informazioni da inviarci per iniziare.',
     ],
     sections: [
       {
         id: 'lavori',
-        title: 'Lavori di posa che seguiamo',
-        intro: 'Alcuni esempi del tipo di posa che prendiamo in carico.',
+        title: 'Lavorazioni di posa che eseguiamo',
+        intro: 'Alcuni esempi degli interventi di posa che realizziamo.',
         offer: [
-          { text: 'Muri in mattoni pieni o semipieni', status: 'draft' },
-          { text: 'Murature in mattoni faccia a vista', status: 'draft' },
-          { text: 'Murature in blocchi di laterizio forato o porizzato', status: 'draft' },
-          { text: 'Pilastri, archi e piccoli elementi in mattoni', status: 'draft' },
-          { text: 'Sostituzione di mattoni danneggiati e riprese di muratura', status: 'draft' },
-          { text: 'Stuccatura e rifacimento dei giunti', status: 'draft' },
+          { text: 'Muri in mattoni pieni o semipieni', status: 'approved' },
+          { text: 'Murature in mattoni faccia a vista', status: 'approved' },
+          { text: 'Murature in blocchi di laterizio forato o porizzato', status: 'approved' },
+          { text: 'Pilastri, archi e piccoli elementi in mattoni', status: 'approved' },
+          { text: 'Sostituzione di mattoni danneggiati e riprese di muratura', status: 'approved' },
+          { text: 'Stuccatura e rifacimento dei giunti', status: 'approved' },
         ],
       },
     ],
     knowledge: {
-      title: 'Materiali e tecniche, in breve',
+      title: 'Materiali e tecniche in sintesi',
       items: [
         {
           term: 'Mattoni pieni e semipieni',
-          text: 'Pesanti e resistenti, si usano per muri portanti, pilastri e murature a vista. Ogni corso resta visibile, quindi la posa deve essere precisa.',
+          text: 'Pesanti e resistenti, si impiegano per murature portanti, pilastri e murature a vista. Quando restano in vista ogni corso è visibile, per cui la posa richiede grande precisione.',
         },
         {
           term: 'Blocchi in laterizio forato',
-          text: 'Più leggeri e rapidi da posare. Quelli porizzati isolano meglio dal caldo e dal freddo. Si usano spesso per tamponamenti e pareti divisorie.',
+          text: 'Più leggeri e rapidi da posare; quelli porizzati offrono un migliore isolamento termico. Si impiegano spesso per tamponamenti e pareti divisorie.',
         },
         {
           term: 'Faccia a vista',
-          text: 'Il mattone resta senza intonaco: contano la scelta dei mattoni, la regolarità dei giunti e la pulizia durante la posa.',
+          text: 'Il mattone resta privo di intonaco: sono decisive la scelta dei mattoni, la regolarità dei giunti e la pulizia durante la posa.',
         },
         {
           term: 'La malta',
-          text: 'Malte di calce, bastarde (calce e cemento) o cementizie hanno resistenze e comportamenti diversi. Su un muro esistente, soprattutto se vecchio, la malta nuova deve essere compatibile con quella originale.',
+          text: 'Le malte di calce, bastarde (calce e cemento) e cementizie hanno resistenze e comportamenti diversi. Su una muratura esistente, soprattutto se datata, la malta nuova deve essere compatibile con quella originale.',
         },
         {
           term: 'Apparecchiatura e giunti',
-          text: 'È lo schema con cui i mattoni si sfalsano tra un corso e l’altro. Insieme alla finitura dei giunti, incide sulla tenuta e sull’aspetto del muro.',
+          text: 'L’apparecchiatura è lo schema con cui i mattoni vengono sfalsati tra un corso e l’altro. Insieme alla finitura dei giunti, influisce sulla solidità e sull’aspetto del muro.',
         },
         {
-          term: 'Tempo e meteo',
-          text: 'La malta ha bisogno di tempo per fare presa. Con caldo forte, vento o pioggia la posa va protetta o spostata.',
+          term: 'Tempi e condizioni meteo',
+          text: 'La malta richiede il tempo necessario per fare presa. Con caldo intenso, vento o pioggia la posa va protetta oppure rinviata.',
         },
       ],
     },
     whatToSend: [
-      'Foto della zona di lavoro e, se c’è, del muro esistente: una d’insieme e una da vicino.',
+      'Fotografie dell’area di intervento e dell’eventuale muro esistente: una d’insieme e una di dettaglio.',
       'Misure indicative: lunghezza, altezza e spessore del muro.',
-      'Il tipo di mattone che hai in mente, anche solo una foto di riferimento.',
-      'Disegni o progetto, se il lavoro ne ha uno.',
-      'Come si arriva al punto di lavoro: scale, cortile, spazio per i materiali.',
+      'Il tipo di mattone desiderato, anche solo con una foto di riferimento.',
+      'Disegni o progetto, se disponibili.',
+      'Le condizioni di accesso al punto di lavoro: scale, cortile, spazio per il deposito dei materiali.',
     ],
     projectCategories: ['posa-mattoni'],
   },
@@ -116,65 +116,65 @@ export const services: Service[] = [
     title: 'Murature interne ed esterne',
     metaTitle: 'Murature interne ed esterne ad Anzio',
     metaDescription:
-      'Pareti, tramezzi e muri esterni ad Anzio e nelle località entro 40 km: lavori nuovi e riparazioni. Cosa inviare per un preventivo.',
+      'Pareti, tramezzi e muri esterni ad Anzio e nelle località entro 40 km: nuove costruzioni e riparazioni. Informazioni utili per il preventivo.',
     cardSummary:
-      'Pareti e tramezzi dentro casa, muri e recinzioni all’esterno: costruzione e riparazione, con il materiale adatto all’uso.',
+      'Pareti e tramezzi interni, muri di cinta e recinzioni esterne: costruzione e riparazione, con il materiale più adatto all’impiego.',
     intro: [
-      'Murature nuove e riparazioni, dentro e fuori casa. Il punto di partenza è lo spazio da dividere, chiudere o sistemare.',
+      'Murature di nuova realizzazione e interventi di riparazione, all’interno e all’esterno dell’abitazione. Il punto di partenza è sempre lo spazio da suddividere, chiudere o ripristinare.',
     ],
     distinction: {
-      title: 'Che differenza c’è con la posa di mattoni?',
-      text: 'La pagina sulla posa di mattoni parla del mestiere e dei materiali. Questa parte dal risultato: una parete che divide una stanza, un muro di cinta, una muratura da riparare. Il materiale si sceglie poi in base all’uso, ai carichi e alla finitura.',
+      title: 'In che cosa si differenzia dalla posa di mattoni?',
+      text: 'La pagina dedicata alla posa di mattoni illustra il mestiere e i materiali. Questa pagina parte invece dal risultato: una parete che suddivide un ambiente, un muro di cinta, una muratura da riparare. Il materiale viene poi scelto in base all’impiego, ai carichi e alla finitura.',
     },
     sections: [
       {
         id: 'interne',
         title: 'Murature interne',
-        intro: 'Pareti e tramezzi all’interno di case e appartamenti.',
+        intro: 'Pareti e tramezzi all’interno di abitazioni e appartamenti.',
         offer: [
-          { text: 'Tramezzi per dividere o ridistribuire gli ambienti', status: 'draft' },
-          { text: 'Chiusura di vani porta o finestre non più utilizzati', status: 'draft' },
-          { text: 'Riparazione di murature interne lesionate', status: 'draft' },
-          { text: 'Preparazione delle pareti per intonaco e finiture', status: 'draft' },
+          { text: 'Tramezzi per suddividere o ridistribuire gli ambienti', status: 'approved' },
+          { text: 'Chiusura di vani porta o finestra non più utilizzati', status: 'approved' },
+          { text: 'Riparazione di murature interne lesionate', status: 'approved' },
+          { text: 'Preparazione delle pareti per intonaci e finiture', status: 'approved' },
         ],
-        note: 'Se il muro è portante o il lavoro riguarda parti comuni dell’edificio, servono le verifiche di un tecnico abilitato e, spesso, una pratica edilizia.',
+        note: 'Se il muro è portante o l’intervento riguarda parti comuni dell’edificio, sono necessarie le verifiche di un tecnico abilitato e, spesso, una pratica edilizia.',
       },
       {
         id: 'esterne',
         title: 'Murature esterne',
         intro: 'Muri all’aperto, esposti a sole, pioggia e salsedine.',
         offer: [
-          { text: 'Muri di cinta e recinzioni in muratura', status: 'draft' },
-          { text: 'Muretti da giardino', status: 'draft' },
-          { text: 'Riparazione di muri esterni rovinati', status: 'draft' },
-          { text: 'Ripristino di giunti e parti di muratura degradate', status: 'draft' },
+          { text: 'Muri di cinta e recinzioni in muratura', status: 'approved' },
+          { text: 'Muretti da giardino', status: 'approved' },
+          { text: 'Riparazione di muri esterni deteriorati', status: 'approved' },
+          { text: 'Ripristino di giunti e porzioni di muratura degradate', status: 'approved' },
         ],
-        note: 'Vicino al mare umidità e sale mettono alla prova malte e mattoni. Per i muri che trattengono terra, in base all’altezza e al terreno, può servire un calcolo strutturale.',
+        note: 'In prossimità del mare, umidità e salsedine sollecitano malte e mattoni. Per i muri di contenimento del terreno può essere necessario, in base all’altezza e alle caratteristiche del suolo, un calcolo strutturale.',
       },
     ],
     knowledge: {
-      title: 'Prima di iniziare, è utile sapere',
+      title: 'Indicazioni utili prima di iniziare',
       items: [
         {
           term: 'Tramezzo o muro portante',
-          text: 'Il tramezzo divide gli spazi e non sostiene la struttura; il muro portante sì. Modificarli richiede attenzioni e autorizzazioni molto diverse.',
+          text: 'Il tramezzo suddivide gli spazi e non sostiene la struttura, a differenza del muro portante. Modificare l’uno o l’altro richiede cautele e autorizzazioni molto diverse.',
         },
         {
-          term: 'Riparare o rifare',
-          text: 'Una crepa superficiale si può sistemare; una lesione che si allarga va prima capita. A volte conviene rifare un tratto di muro invece di ripararlo più volte.',
+          term: 'Riparare o ricostruire',
+          text: 'Una fessura superficiale si può riparare; una lesione che tende ad allargarsi va prima analizzata. In alcuni casi è preferibile ricostruire un tratto di muro anziché ripararlo più volte.',
         },
         {
           term: 'Umidità',
-          text: 'Macchie e intonaco che si stacca alla base del muro possono indicare umidità di risalita. Va affrontata la causa, non solo la finitura.',
+          text: 'Macchie e distacchi di intonaco alla base del muro possono indicare umidità di risalita: occorre intervenire sulla causa, non soltanto sulla finitura.',
         },
       ],
     },
     whatToSend: [
-      'Foto della parete o del muro: una d’insieme e i dettagli dei danni.',
+      'Fotografie della parete o del muro: una d’insieme e alcune di dettaglio dei danni.',
       'Misure indicative: lunghezza, altezza e spessore.',
-      'Per i lavori interni, una piantina o uno schizzo con la posizione della nuova parete.',
-      'Per i muri esterni, dove passa il confine, eventuali dislivelli e come si accede dalla strada.',
-      'Se abiti in condominio, le eventuali indicazioni dell’amministratore.',
+      'Per i lavori interni, una planimetria o uno schizzo con la posizione della nuova parete.',
+      'Per i muri esterni, l’andamento del confine, eventuali dislivelli e le modalità di accesso dalla strada.',
+      'In caso di condominio, le eventuali indicazioni dell’amministratore.',
     ],
     projectCategories: ['murature-interne', 'murature-esterne'],
   },
@@ -185,54 +185,54 @@ export const services: Service[] = [
     title: 'Impresa edile e lavori generali',
     metaTitle: 'Impresa edile e lavori generali ad Anzio',
     metaDescription:
-      'Lavori edili ad Anzio e nelle località entro 40 km: cosa seguiamo, come organizziamo il lavoro e cosa inviare per un preventivo.',
+      'Lavori edili ad Anzio e nelle località entro 40 km: interventi eseguiti, organizzazione del cantiere e informazioni utili per il preventivo.',
     cardSummary:
-      'Per i lavori più ampi valutiamo l’intervento nel suo insieme e chiariamo fin da subito quali parti seguiamo noi.',
+      'Per gli interventi più ampi valutiamo il lavoro nel suo insieme e chiariamo fin dall’inizio quali opere eseguiamo direttamente.',
     intro: [
-      'Non tutti i lavori si fermano a un muro. Per gli interventi più ampi guardiamo il lavoro nel suo insieme e ti diciamo con chiarezza quali parti seguiamo direttamente.',
+      'Non tutti i lavori si limitano a un muro. Per gli interventi più ampi valutiamo l’opera nel suo insieme e Le indichiamo con chiarezza quali lavorazioni eseguiamo direttamente.',
     ],
     sections: [
       {
         id: 'lavori',
-        title: 'Lavori edili che seguiamo',
-        intro: 'Interventi in cui le opere murarie sono una parte di un lavoro più ampio.',
+        title: 'Lavori edili che eseguiamo',
+        intro: 'Interventi in cui le opere murarie sono parte di un lavoro più ampio.',
         offer: [
-          { text: 'Piccole ristrutturazioni con opere murarie', status: 'draft' },
-          { text: 'Demolizione e ricostruzione di parti in muratura', status: 'draft' },
-          { text: 'Intonaci e rasature', status: 'draft' },
-          { text: 'Massetti e sottofondi', status: 'draft' },
+          { text: 'Piccole ristrutturazioni con opere murarie', status: 'approved' },
+          { text: 'Demolizione e ricostruzione di parti in muratura', status: 'approved' },
+          { text: 'Intonaci e rasature', status: 'approved' },
+          { text: 'Massetti e sottofondi', status: 'approved' },
         ],
       },
       {
         id: 'organizzazione',
-        title: 'Organizzazione del lavoro',
-        intro: 'In un cantiere lavorano spesso più figure: muratori, idraulici, elettricisti, tecnici. Prima di iniziare va chiarito chi fa cosa.',
+        title: 'Organizzazione del cantiere',
+        intro: 'In un cantiere operano spesso più figure: muratori, idraulici, elettricisti, tecnici. Prima dell’avvio dei lavori occorre definire con chiarezza i compiti di ciascuno.',
         offer: [
-          { text: 'Coordinamento delle altre ditte coinvolte', status: 'draft' },
-          { text: 'Gestione del cantiere: programma dei lavori, consegne dei materiali, pulizia', status: 'draft' },
-          { text: 'Rapporti con il tecnico incaricato per le pratiche edilizie', status: 'draft' },
+          { text: 'Coordinamento delle altre imprese coinvolte', status: 'approved' },
+          { text: 'Gestione del cantiere: cronoprogramma dei lavori, consegna dei materiali, pulizia', status: 'approved' },
+          { text: 'Rapporti con il tecnico incaricato delle pratiche edilizie', status: 'approved' },
         ],
       },
     ],
     knowledge: {
-      title: 'Prima di iniziare, è utile sapere',
+      title: 'Indicazioni utili prima di iniziare',
       items: [
         {
           term: 'Pratiche edilizie',
-          text: 'Molti interventi richiedono una comunicazione o un titolo edilizio (per esempio CILA o SCIA) presentato da un tecnico abilitato. Conviene chiarirlo prima di fissare i tempi.',
+          text: 'Molti interventi richiedono una comunicazione o un titolo edilizio (ad esempio CILA o SCIA) presentato da un tecnico abilitato. È opportuno verificarlo prima di definire i tempi.',
         },
         {
-          term: 'Casa abitata',
-          text: 'Se durante i lavori in casa si continua a vivere, vanno previsti percorsi, protezioni e orari. Incide su tempi e costi.',
+          term: 'Abitazione occupata',
+          text: 'Se l’abitazione resta occupata durante i lavori, occorre prevedere percorsi, protezioni e orari dedicati, con effetti su tempi e costi.',
         },
       ],
     },
     whatToSend: [
-      'Una descrizione del lavoro complessivo, anche per punti.',
-      'Foto degli ambienti o delle parti interessate.',
-      'Progetto, planimetria o computo metrico, se esistono.',
-      'Pratiche edilizie già avviate e il nome del tecnico di riferimento, se c’è.',
-      'Tempi desiderati e vincoli: casa abitata, accesso limitato, condominio.',
+      'Una descrizione dell’intervento complessivo, anche per punti.',
+      'Fotografie degli ambienti o delle parti interessate.',
+      'Progetto, planimetria o computo metrico, se disponibili.',
+      'Eventuali pratiche edilizie già avviate e il nominativo del tecnico di riferimento.',
+      'Tempistiche desiderate ed eventuali vincoli: abitazione occupata, accesso limitato, condominio.',
     ],
     projectCategories: ['lavori-edili'],
   },

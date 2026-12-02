@@ -6,10 +6,11 @@ import DraftBadge from '../../components/DraftBadge.astro';
 import ProjectGallery from '../../components/ProjectGallery.astro';
 import ProcessSteps from '../../components/ProcessSteps.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import BeforeAfter from '../../components/BeforeAfter.astro';
 import { services, servicePath, OFFER_FALLBACK, type Service } from '../../content/services.ts';
 import { visible } from '../../lib/publish.ts';
 import { SHOW_DRAFTS } from '../../lib/env.ts';
-import { publicProjects, hasGallery, QUOTE_LABEL } from '../../lib/site.ts';
+import { publicProjects, hasGallery, publicPhotos, GALLERY_HREF, QUOTE_LABEL } from '../../lib/site.ts';
 import { business } from '../../config/business.ts';
 import { media } from '../../content/media.ts';
 
@@ -25,6 +26,9 @@ const related = publicProjects.filter((p) => service.projectCategories.includes(
 const others = services.filter((s) => s !== service);
 const quoteHref = `/contatti/?tipo=${service.jobType}#preventivo`;
 const [lead, ...moreIntro] = service.intro;
+const comparisons = visible(media.comparisons[service.slug] ?? [], SHOW_DRAFTS);
+const galleryCategory = service.projectCategories.find((c) => publicPhotos.some((p) => p.category === c));
+const galleryHref = galleryCategory ? `${GALLERY_HREF}#${galleryCategory}` : null;
 ---
 
 <Base title={service.metaTitle} description={service.metaDescription}>
@@ -32,7 +36,7 @@ const [lead, ...moreIntro] = service.intro;
     {moreIntro.map((p) => <p class="prose">{p}</p>)}
     <div class="hero-actions">
       <a class="button" href={quoteHref}>{QUOTE_LABEL} <span class="arrow" aria-hidden="true">→</span></a>
-      <a class="link-arrow" href="#cosa-inviarci">Cosa inviarci prima</a>
+      <a class="link-arrow" href="#cosa-inviarci">Informazioni utili da inviarci</a>
     </div>
   </PageHero>
 
@@ -72,7 +76,7 @@ const [lead, ...moreIntro] = service.intro;
               )}
               {section.note && (
                 <p class="note">
-                  <strong>Da sapere:</strong> {section.note}
+                  <strong>Nota:</strong> {section.note}
                 </p>
               )}
             </div>
@@ -80,6 +84,33 @@ const [lead, ...moreIntro] = service.intro;
         </section>
       );
     })
+  }
+
+  {
+    comparisons.length > 0 && (
+      <section class="section section--white" aria-labelledby="t-confronti">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Prima e dopo</p>
+              <h2 id="t-confronti">Il risultato, a confronto</h2>
+              <p class="lead">Trascini la barra per confrontare lo stato iniziale con il lavoro finito.</p>
+            </div>
+            {galleryHref && <a class="link-arrow" href={galleryHref}>Altre foto nella galleria</a>}
+          </div>
+          <ul class="comparisons" role="list">
+            {comparisons.map((c) => (
+              <li class:list={{ 'draft-block': c.status === 'draft' }}>
+                <figure>
+                  <BeforeAfter before={c.before} after={c.after} />
+                  <figcaption>{c.caption}</figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
   }
 
   <section class="section knowledge-section" aria-labelledby="t-knowledge">
@@ -103,16 +134,16 @@ const [lead, ...moreIntro] = service.intro;
   <section class="section" aria-labelledby="cosa-inviarci">
     <div class="wrap two-col">
       <div>
-        <h2 id="cosa-inviarci">Cosa inviarci prima del primo contatto</h2>
-        <p>Non serve avere tutto. Più dettagli ci dai, più la prima conversazione sarà utile.</p>
+        <h2 id="cosa-inviarci">Informazioni utili da inviarci</h2>
+        <p>Non è necessario disporre di tutto: quanti più dettagli ci fornirà, tanto più proficuo sarà il primo colloquio.</p>
         <ul class="check-list">{service.whatToSend.map((w) => <li>{w}</li>)}</ul>
-        <p class="small">Nel modulo descrivi il lavoro a parole: foto, misure e disegni te li chiediamo dopo, se servono.</p>
+        <p class="small">Nel modulo è sufficiente descrivere il lavoro: fotografie, misure e disegni, se necessari, Le saranno richiesti in seguito.</p>
         <a class="button" href={quoteHref}>{QUOTE_LABEL} <span class="arrow" aria-hidden="true">→</span></a>
       </div>
       <div>
-        <h2>Cosa succede dopo</h2>
+        <h2>Le fasi successive</h2>
         <ProcessSteps />
-        <a class="link-arrow" href="/come-lavoriamo/">Preventivo, modifiche e imprevisti</a>
+        <a class="link-arrow" href="/come-lavoriamo/">Preventivo, varianti e imprevisti</a>
       </div>
     </div>
   </section>
@@ -122,7 +153,7 @@ const [lead, ...moreIntro] = service.intro;
       <section class="section section--alt" aria-labelledby="t-related">
         <div class="wrap">
           <div class="section-head">
-            <h2 id="t-related">Lavori di questo tipo</h2>
+            <h2 id="t-related">Lavori analoghi realizzati</h2>
             {hasGallery && <a class="link-arrow" href="/lavori-realizzati/">Tutti i lavori realizzati</a>}
           </div>
           <ProjectGallery projects={related} />
@@ -144,7 +175,7 @@ const [lead, ...moreIntro] = service.intro;
           ))
         }
       </ul>
-      <p>Lavoriamo ad {business.coverage.label}. <a href="/zona-di-intervento/">Come confermiamo la zona</a>.</p>
+      <p>Operiamo ad {business.base.locality} e nelle località entro {business.coverage.radiusKm} km. <a href="/zona-di-intervento/">Come verifichiamo la zona di intervento</a>.</p>
     </div>
   </section>
 
@@ -195,6 +226,21 @@ const [lead, ...moreIntro] = service.intro;
   }
   .section--alt .note {
     background: var(--color-carta);
+  }
+  .comparisons {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-6);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  }
+  .comparisons figure {
+    margin: 0;
+  }
+  .comparisons figcaption {
+    margin-top: var(--space-3);
+    font: 600 var(--text-base) var(--font-display);
   }
   .knowledge-section {
     padding-block: 0;

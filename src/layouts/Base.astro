@@ -44,12 +44,12 @@ const { logo } = business;
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body>
-    <a class="skip-link" href="#contenuto">Salta al contenuto</a>
+    <a class="skip-link" href="#contenuto">Vai al contenuto principale</a>
     {
       SHOW_DRAFTS && (
         <div class="dev-banner" data-draft role="note">
-          <strong>Anteprima di sviluppo.</strong> I contenuti marcati «Da confermare» o «Esempio» sono visibili solo
-          qui e non vengono pubblicati. Solo sviluppo.
+          <strong>Anteprima di sviluppo.</strong> I contenuti contrassegnati «Da confermare» o «Esempio» sono visibili
+          esclusivamente in questa anteprima e non vengono pubblicati. Solo sviluppo.
         </div>
       )
     }

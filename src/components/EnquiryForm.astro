@@ -16,19 +16,19 @@ const requirePrivacy = Boolean(privacyUrl);
 ---
 
 <section class="enquiry" id="preventivo" aria-labelledby="preventivo-title" tabindex="-1">
-  <h2 id="preventivo-title">Parlaci del tuo lavoro</h2>
+  <h2 id="preventivo-title">Ci descriva il lavoro</h2>
   {
     endpoint ? (
       <>
         {SHOW_DRAFTS && (
           <p class="dev-note" data-draft>
-            <DraftBadge label="Solo sviluppo" /> Il modulo invia a un endpoint locale di prova: nessuna richiesta reale
-            viene spedita. Scrivi «#errore» nella descrizione per simulare un invio non riuscito.
-            {!privacyUrl && ' Informativa privacy non ancora approvata: in produzione il modulo resta disattivato.'}
+            <DraftBadge label="Solo sviluppo" /> Il modulo invia i dati a un servizio locale di prova: nessuna richiesta reale
+            viene inoltrata. Scriva «#errore» nella descrizione per simulare un invio non riuscito.
+            {!privacyUrl && ' Informativa sulla privacy non ancora approvata: in produzione il modulo resta disattivato.'}
           </p>
         )}
         <p class="prefill-note" data-prefill-note hidden>
-          Abbiamo riportato il tipo di lavoro e la località che hai indicato. Puoi modificarli.
+          Abbiamo riportato il tipo di lavoro e la località da Lei indicati, che può modificare liberamente.
         </p>
         <form
           class="form"
@@ -40,7 +40,7 @@ const requirePrivacy = Boolean(privacyUrl);
           data-require-privacy={String(requirePrivacy)}
         >
           <div class="error-summary" role="alert" tabindex="-1" data-error-summary hidden>
-            <h3>Controlla questi campi</h3>
+            <h3>Verifichi i seguenti campi</h3>
             <ul ></ul>
           </div>
 
@@ -51,7 +51,7 @@ const requirePrivacy = Boolean(privacyUrl);
               <label for="f-tipo">Tipo di lavoro</label>
               <div class="select-wrap">
                 <select id="f-tipo" name="tipo" required aria-describedby="e-tipo">
-                  <option value="">Scegli…</option>
+                  <option value="">Selezioni…</option>
                   {JOB_TYPES.map((j) => <option value={j.id}>{j.label}</option>)}
                 </select>
               </div>
@@ -59,9 +59,9 @@ const requirePrivacy = Boolean(privacyUrl);
             </div>
 
             <div class="field">
-              <label for="f-localita">Comune o CAP del lavoro</label>
+              <label for="f-localita">Comune o CAP del luogo dei lavori</label>
               <input id="f-localita" name="localita" type="text" required maxlength="60" autocomplete="address-level2" aria-describedby="h-localita e-localita" />
-              <p class="hint" id="h-localita">Per esempio Anzio oppure 00042. Ti confermiamo noi se la zona è coperta.</p>
+              <p class="hint" id="h-localita">Ad esempio Anzio oppure 00042. Le confermeremo noi se la località rientra nella zona di intervento.</p>
               <p class="field-error" id="e-localita"></p>
             </div>
           </div>
@@ -73,7 +73,7 @@ const requirePrivacy = Boolean(privacyUrl);
           </div>
 
           <fieldset class="field" aria-describedby="e-contatto">
-            <legend>Come preferisci essere ricontattato?</legend>
+            <legend>Come preferisce essere ricontattato?</legend>
             <div class="choices">
               <label class="choice"><input type="radio" name="contatto" value="telefono" required /> Telefono</label>
               <label class="choice"><input type="radio" name="contatto" value="email" /> Email</label>
@@ -85,7 +85,7 @@ const requirePrivacy = Boolean(privacyUrl);
             <div class="field" data-contact-field="telefono">
               <label for="f-telefono">Telefono</label>
               <input id="f-telefono" name="telefono" type="tel" maxlength="20" autocomplete="tel" inputmode="tel" aria-describedby="h-telefono e-telefono" />
-              <p class="hint" id="h-telefono">Fisso o cellulare, per esempio 333 123 4567.</p>
+              <p class="hint" id="h-telefono">Fisso o cellulare, ad esempio 333 123 4567.</p>
               <p class="field-error" id="e-telefono"></p>
             </div>
             <div class="field" data-contact-field="email">
@@ -96,9 +96,9 @@ const requirePrivacy = Boolean(privacyUrl);
           </div>
 
           <div class="field">
-            <label for="f-descrizione">Descrivi il lavoro</label>
+            <label for="f-descrizione">Descrizione del lavoro</label>
             <p class="hint" id="h-descrizione">
-              Cosa va fatto, dove (dentro o fuori casa), misure indicative se le conosci, tempi desiderati. Minimo {DESCRIPTION_MIN} caratteri.
+              Che cosa occorre realizzare, dove (all’interno o all’esterno), eventuali misure indicative e tempi desiderati. Minimo {DESCRIPTION_MIN} caratteri.
             </p>
             <textarea id="f-descrizione" name="descrizione" required minlength={DESCRIPTION_MIN} maxlength={DESCRIPTION_MAX} rows="6" aria-describedby="h-descrizione c-descrizione e-descrizione"></textarea>
             <p class="hint counter" id="c-descrizione" data-counter>0 / {DESCRIPTION_MAX}</p>
@@ -106,43 +106,43 @@ const requirePrivacy = Boolean(privacyUrl);
           </div>
 
           <div class="hp" aria-hidden="true">
-            <label for="f-sito">Lascia vuoto questo campo</label>
+            <label for="f-sito">Lasciare vuoto questo campo</label>
             <input id="f-sito" name="sito" type="text" tabindex="-1" autocomplete="off" />
           </div>
 
           <p class="photos-note">
-            <strong>Foto, misure o disegni?</strong> Non serve allegarli ora: se utili, te li chiediamo dopo il primo contatto.
+            <strong>Fotografie, misure o disegni?</strong> Non è necessario allegarli ora: se utili, Glieli chiederemo dopo il primo contatto.
           </p>
 
           {requirePrivacy && (
             <div class="field">
               <label class="choice">
                 <input type="checkbox" name="privacy" id="f-privacy" required aria-describedby="e-privacy" />
-                <span>Ho letto l’<a href={privacyUrl}>informativa privacy</a>.</span>
+                <span>Dichiaro di aver letto l’<a href={privacyUrl}>informativa sulla privacy</a>.</span>
               </label>
               <p class="field-error" id="e-privacy"></p>
             </div>
           )}
 
-          <button class="button submit" type="submit">Invia la richiesta di preventivo</button>
+          <button class="button submit" type="submit">Invii la richiesta di preventivo</button>
           <p class="visually-hidden" role="status" data-sending></p>
         </form>
 
         <div class="result result--ok" role="status" tabindex="-1" data-result-ok hidden>
           <h3>Richiesta ricevuta</h3>
-          <p>Grazie. Ti ricontatteremo con il metodo che hai scelto per parlare del lavoro e confermare la zona.</p>
+          <p>La ringraziamo. La ricontatteremo tramite il recapito da Lei indicato per approfondire la richiesta e confermare la zona di intervento.</p>
         </div>
         <div class="result result--fail" role="alert" tabindex="-1" data-result-fail hidden>
           <h3>La richiesta non è stata inviata</h3>
-          <p>Si è verificato un problema. I dati sono ancora nel modulo: riprova tra qualche minuto.</p>
-          {contactChannels.length > 0 && <ContactOptions intro="Oppure contattaci direttamente:" />}
+          <p>Si è verificato un problema tecnico. I dati inseriti sono ancora presenti nel modulo: La preghiamo di riprovare tra qualche minuto.</p>
+          {contactChannels.length > 0 && <ContactOptions intro="In alternativa, può contattarci direttamente:" />}
         </div>
       </>
     ) : (
       <div class="unavailable">
         <p><strong>Il modulo di richiesta online non è ancora attivo.</strong></p>
         {contactChannels.length > 0 ? (
-          <ContactOptions intro="Per un preventivo contattaci direttamente, indicando tipo di lavoro e comune o CAP:" />
+          <ContactOptions intro="Per richiedere un preventivo può contattarci direttamente, indicando il tipo di lavoro e il comune o il CAP:" />
         ) : (
           <p>I recapiti per le richieste di preventivo saranno pubblicati a breve.</p>
         )}
