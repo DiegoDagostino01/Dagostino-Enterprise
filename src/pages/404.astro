@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { serviceLinks, QUOTE_HREF, QUOTE_LABEL } from '../lib/site.ts';
+---
+
+<Base title="Pagina non trovata" description="La pagina che cercavi non esiste o è stata spostata." noindex>
+  <PageHero eyebrow="Errore 404" title="Questa pagina non esiste" lead="Forse il link è sbagliato o la pagina è stata spostata. Da qui puoi ripartire:">
+    <ul class="check-list">
+      {serviceLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      <li><a href="/">Torna alla home</a></li>
+    </ul>
+    <a class="button" href={QUOTE_HREF}>{QUOTE_LABEL}</a>
+  </PageHero>
+</Base>

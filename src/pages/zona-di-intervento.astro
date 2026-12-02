@@ -1,0 +1,113 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { business } from '../config/business.ts';
+import { QUOTE_HREF, QUOTE_LABEL } from '../lib/site.ts';
+
+const { coverage, base } = business;
+---
+
+<Base
+  title="Zona di intervento: Anzio e località entro 40 km"
+  description={`Lavoriamo ad ${coverage.label}. Indica il comune o il CAP del lavoro: ti confermiamo se la zona è coperta.`}
+>
+  <PageHero eyebrow="Zona di intervento" title={coverage.label} lead={`La nostra base è ad ${base.label}. Lavoriamo nelle località entro ${coverage.radiusKm} km.`} />
+
+  <section class="section" aria-labelledby="t-how">
+    <div class="wrap grid">
+      <div class="prose">
+        <h2 id="t-how">Come sapere se la tua zona è coperta</h2>
+        <ol class="how">
+          <li>Nel modulo di richiesta indica il <strong>comune o il CAP</strong> del lavoro.</li>
+          <li>Verifichiamo la distanza da {base.locality} e ti confermiamo se il lavoro rientra nella zona.</li>
+          <li>Se sei vicino al limite dei {coverage.radiusKm} km, scrivici comunque: ne parliamo.</li>
+        </ol>
+        <p>
+          La copertura viene sempre confermata dopo la richiesta, non in automatico. Per questo non trovi qui un elenco di comuni: preferiamo
+          verificare ogni caso.
+        </p>
+        <a class="button" href={QUOTE_HREF}>{QUOTE_LABEL} <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+      <figure class="diagram" aria-labelledby="diagram-caption">
+        <div class="rings" aria-hidden="true">
+          <span class="ring outer"></span>
+          <span class="ring inner"></span>
+          <span class="center">{base.locality}</span>
+          <span class="label">{coverage.radiusKm} km</span>
+        </div>
+        <figcaption id="diagram-caption">Schema indicativo, non in scala: {coverage.radiusKm} km intorno a {base.locality}.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .grid {
+    display: grid;
+    gap: var(--space-7);
+    align-items: center;
+  }
+  @media (min-width: 52em) {
+    .grid {
+      grid-template-columns: 1.2fr 1fr;
+    }
+  }
+  .how {
+    padding-left: var(--space-5);
+    display: grid;
+    gap: var(--space-3);
+    font-size: var(--text-lg);
+  }
+  .diagram {
+    margin: 0;
+    justify-self: center;
+    width: min(100%, 22rem);
+  }
+  .rings {
+    position: relative;
+    aspect-ratio: 1;
+  }
+  .ring {
+    position: absolute;
+    border-radius: 50%;
+  }
+  .outer {
+    inset: 0;
+    border: 3px dashed var(--color-terracotta);
+    background: radial-gradient(circle, rgb(180 83 47 / 0.08), transparent 70%);
+  }
+  .inner {
+    inset: 38%;
+    background: var(--pattern-brick) 0 0 / 24px 14px, var(--color-calce);
+  }
+  .center {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--color-carbone);
+    color: var(--color-on-dark);
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-s);
+    font: 700 var(--text-sm) var(--font-display);
+  }
+  .label {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    background: var(--color-calce);
+    padding: 0 var(--space-2);
+    font: 760 var(--text-lg) var(--font-display);
+    color: var(--color-terracotta-strong);
+  }
+  figcaption {
+    margin-top: var(--space-3);
+    font-size: var(--text-sm);
+    color: var(--color-carbone-soft);
+    text-align: center;
+  }
+</style>

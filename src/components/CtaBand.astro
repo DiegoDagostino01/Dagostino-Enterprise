@@ -1,0 +1,63 @@
+---
+import { business } from '../config/business.ts';
+import { QUOTE_HREF, QUOTE_LABEL } from '../lib/site.ts';
+
+interface Props {
+  title?: string;
+  text?: string;
+  /** Preselects the job type in the full form (job type only, never personal data). */
+  tipo?: string;
+}
+const {
+  title = 'Hai un lavoro da fare?',
+  text = `Lavoriamo ad ${business.coverage.label}. Raccontaci il lavoro: la copertura della tua zona te la confermiamo dopo la richiesta.`,
+  tipo,
+} = Astro.props;
+const href = tipo ? `/contatti/?tipo=${encodeURIComponent(tipo)}#preventivo` : QUOTE_HREF;
+---
+
+<section class="cta section--dark on-dark" aria-labelledby="cta-title">
+  <div class="wrap inner">
+    <div>
+      <h2 id="cta-title">{title}</h2>
+      <p>{text}</p>
+    </div>
+    <a class="button" href={href}>{QUOTE_LABEL} <span class="arrow" aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<style>
+  .cta {
+    position: relative;
+    overflow: hidden;
+    padding-block: var(--space-8);
+  }
+  .cta::after {
+    content: '';
+    position: absolute;
+    right: -4rem;
+    bottom: -2rem;
+    width: 22rem;
+    height: 16rem;
+    border-radius: var(--radius-arch);
+    background: var(--pattern-brick) 0 0 / 48px 28px, var(--color-carbone);
+    opacity: 0.22;
+    pointer-events: none;
+  }
+  .inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-5);
+  }
+  .inner > div {
+    max-width: 38rem;
+  }
+  p {
+    color: var(--color-on-dark-soft);
+    margin: 0;
+  }
+</style>

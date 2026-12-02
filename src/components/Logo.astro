@@ -1,0 +1,26 @@
+---
+import { business } from '../config/business.ts';
+
+interface Props {
+  size?: number;
+}
+const { size = 56 } = Astro.props;
+const { basePath, sizes } = business.logo;
+const set = (ext: string) => sizes.map((px) => `${basePath}-${px}.${ext} ${px / sizes[0]}x`).join(', ');
+---
+
+<picture class="logo-mark">
+  <source type="image/webp" srcset={set('webp')} />
+  <img src={`${basePath}-${sizes[0]}.png`} srcset={set('png')} width={size} height={size} alt="" decoding="async" />
+</picture>
+
+<style>
+  .logo-mark {
+    display: block;
+    flex: none;
+  }
+  .logo-mark img {
+    width: var(--logo-size, 56px);
+    height: var(--logo-size, 56px);
+  }
+</style>

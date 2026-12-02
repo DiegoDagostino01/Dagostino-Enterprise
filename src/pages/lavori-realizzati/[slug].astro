@@ -1,0 +1,186 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import PhotoFrame from '../../components/PhotoFrame.astro';
+import DraftBadge from '../../components/DraftBadge.astro';
+import ReviewQuote from '../../components/ReviewQuote.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import type { Project } from '../../content/projects.ts';
+import { reviews } from '../../content/proof.ts';
+import { serviceForCategory, servicePath } from '../../content/services.ts';
+import { categoryLabel, visible } from '../../lib/publish.ts';
+import { SHOW_DRAFTS } from '../../lib/env.ts';
+import { publicProjects } from '../../lib/site.ts';
+
+export const getStaticPaths = (() =>
+  publicProjects.map((project) => ({ params: { slug: project.slug }, props: { project } }))) satisfies GetStaticPaths;
+
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+const service = serviceForCategory(project.category);
+const projectReviews = visible(reviews, SHOW_DRAFTS).filter((r) => r.projectSlug === project.slug);
+const stages = (['prima', 'durante', 'dopo'] as const)
+  .map((stage) => ({ stage, images: project.images.filter((i) => i.stage === stage) }))
+  .filter((g) => g.images.length > 0);
+const stageTitle = { prima: 'Prima', durante: 'Durante i lavori', dopo: 'A lavoro finito' };
+const others = publicProjects.filter((p) => p.slug !== project.slug).slice(0, 2);
+---
+
+<Base
+  title={`${project.title} – ${project.locality}`}
+  description={`${categoryLabel(project.category)} a ${project.locality}. ${project.result}`}
+>
+  <PageHero
+    eyebrow={categoryLabel(project.category)}
+    title={project.title}
+    lead={project.result}
+    crumbs={[{ href: '/lavori-realizzati/', label: 'Lavori realizzati' }]}
+  >
+    {project.status === 'draft' && <p><DraftBadge label="Esempio · solo sviluppo" /></p>}
+    <dl class="facts">
+      <div><dt>Località</dt><dd>{project.locality}</dd></div>
+      {project.period && <div><dt>Periodo</dt><dd>{project.period}</dd></div>}
+      {service && <div><dt>Servizio</dt><dd><a href={servicePath(service)}>{service.title}</a></dd></div>}
+    </dl>
+  </PageHero>
+
+  <article class="section">
+    <div class="wrap case">
+      <div class="story">
+        <section aria-labelledby="t-brief">
+          <h2 id="t-brief"><span class="k">01</span> La richiesta</h2>
+          <p>{project.brief}</p>
+        </section>
+        <section aria-labelledby="t-challenge">
+          <h2 id="t-challenge"><span class="k">02</span> La difficoltà</h2>
+          <p>{project.challenge}</p>
+        </section>
+        <section aria-labelledby="t-work">
+          <h2 id="t-work"><span class="k">03</span> Il lavoro svolto</h2>
+          <ul class="check-list">{project.work.map((w) => <li>{w}</li>)}</ul>
+        </section>
+        <section aria-labelledby="t-outcome" class="outcome">
+          <h2 id="t-outcome"><span class="k">04</span> Il risultato</h2>
+          <p>{project.outcome}</p>
+          {projectReviews.map((r) => <ReviewQuote review={r} />)}
+        </section>
+      </div>
+
+      {
+        stages.length > 0 && (
+          <section class="photos" aria-labelledby="t-photos">
+            <h2 id="t-photos" class="visually-hidden">Foto del lavoro</h2>
+            {stages.map((g) => (
+              <div class="stage-group">
+                <h3>{stageTitle[g.stage]}</h3>
+                {g.images.map((img) => (
+                  <PhotoFrame image={img} />
+                ))}
+              </div>
+            ))}
+          </section>
+        )
+      }
+    </div>
+  </article>
+
+  {
+    others.length > 0 && (
+      <nav class="section section--alt" aria-labelledby="t-others">
+        <div class="wrap">
+          <h2 id="t-others">Altri lavori</h2>
+          <ul class="others">
+            {others.map((p) => (
+              <li>
+                <a href={`/lavori-realizzati/${p.slug}/`}>{p.title}</a> <span>· {p.locality}</span>
+              </li>
+            ))}
+          </ul>
+          <a class="link-arrow" href="/lavori-realizzati/">Tutti i lavori realizzati</a>
+        </div>
+      </nav>
+    )
+  }
+
+  <CtaBand title="Hai un lavoro simile?" tipo={service?.jobType} />
+</Base>
+
+<style>
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-6);
+    margin: var(--space-5) 0 0;
+  }
+  .facts dt {
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-carbone-soft);
+  }
+  .facts dd {
+    margin: 0;
+    font: 700 var(--text-lg) var(--font-display);
+  }
+  .case {
+    display: grid;
+    gap: var(--space-7);
+  }
+  @media (min-width: 56em) {
+    .case {
+      grid-template-columns: 1.1fr 1fr;
+      align-items: start;
+    }
+    .photos {
+      position: sticky;
+      top: var(--space-5);
+    }
+  }
+  .story section {
+    margin-bottom: var(--space-6);
+  }
+  .story h2 {
+    font-size: var(--text-xl);
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-3);
+  }
+  .k {
+    font-size: var(--text-sm);
+    color: var(--color-terracotta-strong);
+    font-variant-numeric: tabular-nums;
+  }
+  .outcome {
+    padding: var(--space-5);
+    background: var(--color-calce-2);
+    border-radius: var(--radius-m);
+  }
+  .outcome :global(.review) {
+    background: var(--color-carta);
+    margin-top: var(--space-4);
+  }
+  .photos {
+    display: grid;
+    gap: var(--space-5);
+  }
+  .stage-group {
+    display: grid;
+    gap: var(--space-3);
+  }
+  .stage-group h3 {
+    font-size: var(--text-base);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 0;
+  }
+  .others {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-2);
+    font-size: var(--text-lg);
+  }
+</style>

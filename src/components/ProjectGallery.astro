@@ -1,0 +1,118 @@
+---
+import ProjectCard from './ProjectCard.astro';
+import type { Project } from '../content/projects.ts';
+import { categoriesWithProjects } from '../lib/publish.ts';
+
+interface Props {
+  projects: Project[];
+  /** Show category filters (gallery page). Hidden automatically if only one category has projects. */
+  filters?: boolean;
+  headingLevel?: 'h2' | 'h3';
+}
+const { projects, filters = false, headingLevel = 'h3' } = Astro.props;
+const categories = categoriesWithProjects(projects);
+const showFilters = filters && categories.length > 1;
+---
+
+<div class="gallery" data-gallery>
+  {
+    showFilters && (
+      <div class="filters" role="group" aria-label="Filtra i lavori per tipo" data-filters hidden>
+        <button type="button" aria-pressed="true" data-filter="tutti">
+          Tutti <span class="count">{projects.length}</span>
+        </button>
+        {categories.map((c) => (
+          <button type="button" aria-pressed="false" data-filter={c.id}>
+            {c.label} <span class="count">{projects.filter((p) => p.category === c.id).length}</span>
+          </button>
+        ))}
+      </div>
+    )
+  }
+  {showFilters && <p class="visually-hidden" role="status" data-gallery-status></p>}
+  <ul class="cards" role="list">
+    {projects.map((p) => (<li data-category={p.category}><ProjectCard project={p} headingLevel={headingLevel} /></li>))}
+  </ul>
+</div>
+
+<script>
+  for (const gallery of document.querySelectorAll<HTMLElement>('[data-gallery]')) {
+    const bar = gallery.querySelector<HTMLElement>('[data-filters]');
+    const status = gallery.querySelector<HTMLElement>('[data-gallery-status]');
+    if (!bar) continue;
+    bar.hidden = false;
+    const buttons = [...bar.querySelectorAll<HTMLButtonElement>('button[data-filter]')];
+    const items = [...gallery.querySelectorAll<HTMLElement>('li[data-category]')];
+    const apply = (filter: string) => {
+      let shown = 0;
+      for (const item of items) {
+        const match = filter === 'tutti' || item.dataset.category === filter;
+        item.hidden = !match;
+        if (match) shown++;
+      }
+      for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.filter === filter));
+      if (status) status.textContent = `${shown} ${shown === 1 ? 'lavoro mostrato' : 'lavori mostrati'}`;
+    };
+    bar.addEventListener('click', (e) => {
+      const button = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-filter]');
+      if (button?.dataset.filter) apply(button.dataset.filter);
+    });
+  }
+</script>
+
+<style>
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-6);
+  }
+  .filters[hidden] {
+    display: none;
+  }
+  .filters button {
+    min-height: 44px;
+    padding: var(--space-2) var(--space-4);
+    border: 2px solid var(--color-carbone);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--color-carbone);
+    font: 600 var(--text-sm) var(--font-display);
+    cursor: pointer;
+  }
+  .filters button:hover {
+    background: var(--color-calce-2);
+  }
+  .filters button[aria-pressed='true'] {
+    background: var(--color-carbone);
+    color: var(--color-on-dark);
+  }
+  .count {
+    display: inline-block;
+    min-width: 1.5em;
+    margin-left: var(--space-1);
+    padding: 0 0.35em;
+    border-radius: 999px;
+    background: var(--color-calce-2);
+    color: var(--color-carbone);
+    font-size: var(--text-xs);
+    text-align: center;
+  }
+  .cards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-5);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  }
+  .cards > li {
+    display: flex;
+  }
+  .cards > li > :global(*) {
+    flex: 1;
+  }
+  .cards > li[hidden] {
+    display: none;
+  }
+</style>

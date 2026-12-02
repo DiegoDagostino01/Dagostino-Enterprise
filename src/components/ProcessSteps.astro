@@ -1,0 +1,68 @@
+---
+import { processSteps } from '../content/process.ts';
+
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+---
+
+<ol class:list={['steps', { compact }]}>
+  {
+    processSteps.map((s, i) => (
+      <li style={`--i:${i}`}>
+        <span class="n" aria-hidden="true">{i + 1}</span>
+        <div>
+          <h3>{s.title}</h3>
+          {!compact && <p>{s.text}</p>}
+        </div>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .steps {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--space-4);
+    counter-reset: step;
+  }
+  @media (min-width: 56em) {
+    .steps.compact {
+      grid-template-columns: repeat(5, 1fr);
+    }
+  }
+  li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-4);
+    align-items: start;
+    padding: var(--space-4) 0;
+    border-top: 2px solid currentColor;
+  }
+  .compact li {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+  }
+  .n {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 3rem;
+    border-radius: var(--radius-arch);
+    background: var(--color-terracotta);
+    color: #fff;
+    font: 760 var(--text-lg) var(--font-display);
+    padding-top: 0.3rem;
+  }
+  h3 {
+    font-size: var(--text-lg);
+    margin: 0 0 var(--space-2);
+  }
+  p {
+    margin: 0;
+  }
+</style>

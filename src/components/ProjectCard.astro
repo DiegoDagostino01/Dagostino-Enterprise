@@ -1,0 +1,112 @@
+---
+import PhotoFrame from './PhotoFrame.astro';
+import DraftBadge from './DraftBadge.astro';
+import { projectPath, type Project } from '../content/projects.ts';
+import { categoryLabel } from '../lib/publish.ts';
+
+interface Props {
+  project: Project;
+  headingLevel?: 'h2' | 'h3';
+}
+const { project, headingLevel: H = 'h3' } = Astro.props;
+const cover = project.images.find((i) => i.stage === 'dopo') ?? project.images[0];
+---
+
+<article class:list={['project-card', { 'draft-block': project.status === 'draft' }]} data-category={project.category}>
+  {cover && <PhotoFrame image={cover} />}
+  <div class="body">
+    <p class="meta">
+      <span class="cat">{categoryLabel(project.category)}</span>
+      <span class="loc">{project.locality}</span>
+    </p>
+    <H class="title">
+      <a href={projectPath(project)}>{project.title}</a>
+      {project.status === 'draft' && <DraftBadge label="Esempio" />}
+    </H>
+    <p class="result"><span class="visually-hidden">Risultato: </span>{project.result}</p>
+    <span class="more" aria-hidden="true">Leggi il lavoro →</span>
+  </div>
+</article>
+
+<style>
+  .project-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--color-carta);
+    border-radius: var(--radius-m);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .project-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 1px 0 var(--color-sabbia), 0 18px 36px -20px rgb(42 46 48 / 0.55);
+  }
+  .project-card :global(.photo) {
+    border-radius: 0;
+  }
+  .body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: var(--space-5);
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-3);
+    font-size: var(--text-sm);
+    margin-bottom: var(--space-2);
+  }
+  .cat {
+    font-weight: 700;
+    color: var(--color-terracotta-strong);
+  }
+  .loc::before {
+    content: '';
+    display: inline-block;
+    width: 0.55em;
+    height: 0.55em;
+    margin-right: 0.4em;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    border: 2px solid currentColor;
+  }
+  .title {
+    font-size: var(--text-lg);
+    margin-bottom: var(--space-2);
+  }
+  .title a {
+    color: var(--color-carbone);
+    text-decoration: none;
+  }
+  /* Whole card is clickable via the title link. */
+  .title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .title a:focus-visible {
+    outline: none;
+  }
+  .project-card:has(.title a:focus-visible) {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+  .result {
+    color: var(--color-carbone-soft);
+    flex: 1;
+  }
+  .more {
+    font-family: var(--font-display);
+    font-weight: 650;
+    color: var(--color-terracotta-strong);
+  }
+  .project-card:hover .more {
+    text-decoration: underline;
+  }
+  .project-card[hidden] {
+    display: none;
+  }
+</style>

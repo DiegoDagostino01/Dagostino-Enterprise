@@ -1,0 +1,122 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import DraftBadge from '../components/DraftBadge.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { quoteIncludes, quoteExcludes, changesPolicy } from '../content/process.ts';
+import { visible } from '../lib/publish.ts';
+import { SHOW_DRAFTS } from '../lib/env.ts';
+
+const includes = visible(quoteIncludes, SHOW_DRAFTS);
+const excludes = visible(quoteExcludes, SHOW_DRAFTS);
+---
+
+<Base
+  title="Come lavoriamo: richiesta, preventivo scritto e modifiche"
+  description="Cosa succede dopo la richiesta, cosa contiene il preventivo scritto e come si concordano modifiche e lavori extra."
+>
+  <PageHero
+    eyebrow="Come lavoriamo"
+    title="Come lavoriamo"
+    lead="Dalla prima richiesta al lavoro finito: cosa succede, cosa mettiamo per iscritto e come si gestiscono le modifiche."
+  />
+
+  <section class="section" aria-labelledby="t-steps">
+    <div class="wrap narrow">
+      <h2 id="t-steps">I passaggi</h2>
+      <ProcessSteps />
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="t-quote">
+    <div class="wrap">
+      <h2 id="t-quote">Il preventivo scritto</h2>
+      {
+        includes.length > 0 || excludes.length > 0 ? (
+          <div class="quote-grid">
+            {includes.length > 0 && (
+              <div class="box">
+                <h3>Cosa indica</h3>
+                <ul class="check-list">
+                  {includes.map((q) => (
+                    <li>
+                      {q.text}
+                      {q.status === 'draft' && <DraftBadge />}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {excludes.length > 0 && (
+              <div class="box box--out">
+                <h3>Cosa non comprende, se non scritto</h3>
+                <ul class="minus-list">
+                  {excludes.map((q) => (
+                    <li>
+                      {q.text}
+                      {q.status === 'draft' && <DraftBadge />}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        ) : (
+          <p class="lead">
+            Il preventivo descrive per iscritto le lavorazioni concordate. Prima di accettarlo, chiedici di chiarire tutto quello che non ti
+            è chiaro, compreso cosa è incluso e cosa no.
+          </p>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="t-changes">
+    <div class="wrap narrow">
+      <h2 id="t-changes">Lavori extra, modifiche e imprevisti</h2>
+      {changesPolicy.map((p) => <p class="lead">{p}</p>)}
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .narrow {
+    max-width: calc(48rem + 2 * var(--gutter));
+  }
+  .quote-grid {
+    display: grid;
+    gap: var(--space-5);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  }
+  .box {
+    padding: var(--space-5);
+    background: var(--color-carta);
+    border-radius: var(--radius-m);
+    border-top: 6px solid var(--color-terracotta);
+  }
+  .box--out {
+    border-top-color: var(--color-carbone);
+  }
+  .minus-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-2);
+  }
+  .minus-list li {
+    position: relative;
+    padding-left: 1.75rem;
+  }
+  .minus-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.75em;
+    width: 0.9rem;
+    height: 2px;
+    background: var(--color-carbone);
+  }
+</style>

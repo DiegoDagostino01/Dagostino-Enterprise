@@ -1,0 +1,241 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import DraftBadge from '../../components/DraftBadge.astro';
+import ProjectGallery from '../../components/ProjectGallery.astro';
+import ProcessSteps from '../../components/ProcessSteps.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { services, servicePath, OFFER_FALLBACK, type Service } from '../../content/services.ts';
+import { visible } from '../../lib/publish.ts';
+import { SHOW_DRAFTS } from '../../lib/env.ts';
+import { publicProjects, hasGallery, QUOTE_LABEL } from '../../lib/site.ts';
+import { business } from '../../config/business.ts';
+
+export const getStaticPaths = (() =>
+  services.map((service) => ({ params: { slug: service.slug }, props: { service } }))) satisfies GetStaticPaths;
+
+interface Props {
+  service: Service;
+}
+const { service } = Astro.props;
+const index = services.indexOf(service);
+const related = publicProjects.filter((p) => service.projectCategories.includes(p.category));
+const others = services.filter((s) => s !== service);
+const quoteHref = `/contatti/?tipo=${service.jobType}#preventivo`;
+const [lead, ...moreIntro] = service.intro;
+---
+
+<Base title={service.metaTitle} description={service.metaDescription}>
+  <PageHero eyebrow={`Servizio 0${index + 1}`} title={service.title} lead={lead} crumbs={[{ href: '/servizi/', label: 'Servizi' }]}>
+    {moreIntro.map((p) => <p class="prose">{p}</p>)}
+    <div class="hero-actions">
+      <a class="button" href={quoteHref}>{QUOTE_LABEL} <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="link-arrow" href="#cosa-inviarci">Cosa inviarci prima</a>
+    </div>
+  </PageHero>
+
+  {
+    service.distinction && (
+      <div class="wrap">
+        <section class="distinction" aria-labelledby="differenza">
+          <h2 id="differenza">{service.distinction.title}</h2>
+          <p>{service.distinction.text}</p>
+        </section>
+      </div>
+    )
+  }
+
+  {
+    service.sections.map((section, i) => {
+      const offer = visible(section.offer, SHOW_DRAFTS);
+      return (
+        <section class:list={['section', { 'section--alt': i % 2 === 1 }]} id={section.id} aria-labelledby={`t-${section.id}`}>
+          <div class="wrap two-col">
+            <div>
+              <h2 id={`t-${section.id}`}>{section.title}</h2>
+              <p class="lead">{section.intro}</p>
+            </div>
+            <div>
+              {offer.length > 0 ? (
+                <ul class="check-list offer">
+                  {offer.map((o) => (
+                    <li class:list={{ 'draft-block': o.status === 'draft' }}>
+                      {o.text}
+                      {o.status === 'draft' && <DraftBadge />}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p class="lead">{OFFER_FALLBACK}</p>
+              )}
+              {section.note && (
+                <p class="note">
+                  <strong>Da sapere:</strong> {section.note}
+                </p>
+              )}
+            </div>
+          </div>
+        </section>
+      );
+    })
+  }
+
+  <section class="section section--dark on-dark knowledge" aria-labelledby="t-knowledge">
+    <div class="wrap">
+      <h2 id="t-knowledge">{service.knowledge.title}</h2>
+      <dl>
+        {
+          service.knowledge.items.map((k) => (
+            <div>
+              <dt>{k.term}</dt>
+              <dd>{k.text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="cosa-inviarci">
+    <div class="wrap two-col">
+      <div>
+        <h2 id="cosa-inviarci">Cosa inviarci prima del primo contatto</h2>
+        <p>Non serve avere tutto. Più dettagli ci dai, più la prima conversazione sarà utile.</p>
+        <ul class="check-list">{service.whatToSend.map((w) => <li>{w}</li>)}</ul>
+        <p class="small">Nel modulo descrivi il lavoro a parole: foto, misure e disegni te li chiediamo dopo, se servono.</p>
+        <a class="button" href={quoteHref}>{QUOTE_LABEL} <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+      <div>
+        <h2>Cosa succede dopo</h2>
+        <ProcessSteps />
+        <a class="link-arrow" href="/come-lavoriamo/">Preventivo, modifiche e imprevisti</a>
+      </div>
+    </div>
+  </section>
+
+  {
+    related.length > 0 && (
+      <section class="section section--alt" aria-labelledby="t-related">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="t-related">Lavori di questo tipo</h2>
+            {hasGallery && <a class="link-arrow" href="/lavori-realizzati/">Tutti i lavori realizzati</a>}
+          </div>
+          <ProjectGallery projects={related} />
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section" aria-labelledby="t-others">
+    <div class="wrap">
+      <h2 id="t-others">Gli altri servizi</h2>
+      <ul class="others" role="list">
+        {
+          others.map((s) => (
+            <li>
+              <a href={servicePath(s)}>{s.title}</a>
+              <span>{s.cardSummary}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <p>Lavoriamo ad {business.coverage.label}. <a href="/zona-di-intervento/">Come confermiamo la zona</a>.</p>
+    </div>
+  </section>
+
+  <CtaBand tipo={service.jobType} />
+</Base>
+
+<style>
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4) var(--space-6);
+    margin-top: var(--space-5);
+  }
+  .distinction {
+    margin-top: var(--space-7);
+    padding: var(--space-5) var(--space-6);
+    background: var(--color-carta);
+    border-left: 6px solid var(--color-terracotta);
+    border-radius: var(--radius-s);
+  }
+  .distinction h2 {
+    font-size: var(--text-xl);
+  }
+  .distinction p {
+    margin: 0;
+    max-width: 48rem;
+  }
+  .two-col {
+    display: grid;
+    gap: var(--space-6);
+  }
+  @media (min-width: 56em) {
+    .two-col {
+      grid-template-columns: 1fr 1.15fr;
+      gap: var(--space-8);
+    }
+  }
+  .offer {
+    font-size: var(--text-lg);
+  }
+  .note {
+    margin-top: var(--space-5);
+    padding: var(--space-4);
+    background: var(--color-calce-2);
+    border-radius: var(--radius-s);
+    font-size: var(--text-sm);
+  }
+  .section--alt .note {
+    background: var(--color-carta);
+  }
+  .knowledge dl {
+    display: grid;
+    gap: var(--space-5) var(--space-6);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    margin: 0;
+  }
+  .knowledge dl > div {
+    border-top: 3px solid var(--color-terracotta);
+    padding-top: var(--space-3);
+  }
+  .knowledge dt {
+    font: 700 var(--text-lg) var(--font-display);
+    color: var(--color-on-dark);
+    margin-bottom: var(--space-2);
+  }
+  .knowledge dd {
+    margin: 0;
+    color: var(--color-on-dark-soft);
+  }
+  .small {
+    font-size: var(--text-sm);
+    color: var(--color-carbone-soft);
+  }
+  .others {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-4);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    margin-bottom: var(--space-5);
+  }
+  .others li {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-4);
+    background: var(--color-calce-2);
+    border-radius: var(--radius-s);
+  }
+  .others a {
+    font: 700 var(--text-lg) var(--font-display);
+  }
+  .others span {
+    color: var(--color-carbone-soft);
+    font-size: var(--text-sm);
+  }
+</style>

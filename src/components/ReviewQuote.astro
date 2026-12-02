@@ -1,0 +1,49 @@
+---
+import DraftBadge from './DraftBadge.astro';
+import type { Review } from '../content/proof.ts';
+
+interface Props {
+  review: Review;
+}
+const { review } = Astro.props;
+---
+
+<figure class:list={['review', { 'draft-block': review.status === 'draft' }]}>
+  <blockquote>
+    <span class="mark" aria-hidden="true">“</span>
+    <p>{review.text}</p>
+  </blockquote>
+  <figcaption>
+    — {review.author}{review.source && <>, {review.source}</>}
+    {review.status === 'draft' && <DraftBadge label="Esempio" />}
+  </figcaption>
+</figure>
+
+<style>
+  .review {
+    margin: 0;
+    padding: var(--space-5);
+    background: var(--color-calce-2);
+    border-radius: var(--radius-m);
+    position: relative;
+  }
+  blockquote {
+    margin: 0 0 var(--space-3);
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    line-height: 1.4;
+  }
+  blockquote p {
+    margin: 0;
+  }
+  .mark {
+    display: block;
+    font-size: 3rem;
+    line-height: 0.6;
+    color: var(--color-terracotta);
+  }
+  figcaption {
+    font-size: var(--text-sm);
+    color: var(--color-carbone-soft);
+  }
+</style>

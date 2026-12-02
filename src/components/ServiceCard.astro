@@ -1,0 +1,103 @@
+---
+import { servicePath, type Service } from '../content/services.ts';
+
+interface Props {
+  service: Service;
+  index: number;
+  headingLevel?: 'h2' | 'h3';
+}
+const { service, index, headingLevel: H = 'h3' } = Astro.props;
+---
+
+<article class="service-card reveal" style={`--i:${index}`}>
+  <div class="arch" aria-hidden="true" data-variant={index}>
+    <span class="num">0{index + 1}</span>
+  </div>
+  <H class="title"><a href={servicePath(service)}>{service.title}</a></H>
+  <p>{service.cardSummary}</p>
+  <span class="more" aria-hidden="true">Scopri il servizio →</span>
+</article>
+
+<style>
+  .service-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: var(--space-5);
+    background: var(--color-carta);
+    border-radius: var(--radius-m);
+    box-shadow: var(--shadow-card);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .service-card:hover {
+    transform: translateY(-3px);
+  }
+  .arch {
+    position: relative;
+    height: 7.5rem;
+    width: 6.5rem;
+    margin-bottom: var(--space-5);
+    border-radius: var(--radius-arch);
+    background: var(--pattern-brick) 0 0 / 32px 18.67px, var(--color-calce);
+    overflow: hidden;
+  }
+  /* Each card has a slightly different "masonry" reading of the same arch. */
+  .arch[data-variant='1'] {
+    background: linear-gradient(90deg, var(--color-terracotta) 0 46%, var(--color-calce) 46% 54%, var(--color-carbone) 54%);
+  }
+  .arch[data-variant='2'] {
+    background: var(--pattern-brick) 0 0 / 32px 18.67px, var(--color-calce);
+  }
+  .arch[data-variant='2']::after {
+    content: '';
+    position: absolute;
+    inset: 38% 26% 0;
+    border-radius: var(--radius-arch);
+    background: var(--color-carta);
+  }
+  .num {
+    position: absolute;
+    left: 50%;
+    bottom: 0.35rem;
+    transform: translateX(-50%);
+    z-index: 1;
+    padding: 0 0.4rem;
+    background: var(--color-carbone);
+    color: var(--color-on-dark);
+    font: 700 var(--text-sm) var(--font-display);
+    border-radius: var(--radius-s);
+  }
+  .title {
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-3);
+  }
+  .title a {
+    color: var(--color-carbone);
+    text-decoration: none;
+  }
+  .title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .title a:focus-visible {
+    outline: none;
+  }
+  .service-card:has(.title a:focus-visible) {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+  p {
+    color: var(--color-carbone-soft);
+    flex: 1;
+  }
+  .more {
+    font-family: var(--font-display);
+    font-weight: 650;
+    color: var(--color-terracotta-strong);
+  }
+  .service-card:hover .more {
+    text-decoration: underline;
+  }
+</style>

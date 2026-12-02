@@ -1,0 +1,10 @@
+---
+import { SHOW_DRAFTS } from '../lib/env.ts';
+
+interface Props {
+  label?: string;
+}
+const { label = 'Da confermare' } = Astro.props;
+---
+
+{SHOW_DRAFTS && <span class="draft-badge" data-draft>{label}</span>}

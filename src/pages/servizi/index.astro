@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { services } from '../../content/services.ts';
+import { business } from '../../config/business.ts';
+---
+
+<Base
+  title="Servizi: posa di mattoni, murature e lavori edili"
+  description={`Posa di mattoni e laterizi, murature interne ed esterne e lavori edili generali ad ${business.coverage.label}.`}
+>
+  <PageHero
+    eyebrow="Servizi"
+    title="Cosa facciamo"
+    lead="Tre servizi, con lo stesso approccio: capire bene il lavoro, dirti con chiarezza cosa seguiamo e metterlo per iscritto nel preventivo."
+  />
+  <section class="section">
+    <div class="wrap">
+      <h2 class="visually-hidden">I nostri servizi</h2>
+      <ul class="grid" role="list">
+        {services.map((s, i) => <li><ServiceCard service={s} index={i} /></li>)}
+      </ul>
+      <p class="not-sure">
+        Non sai in quale categoria rientra il tuo lavoro? <a href="/contatti/#preventivo">Descrivilo nel modulo</a> scegliendo «Altro o non
+        sono sicuro».
+      </p>
+    </div>
+  </section>
+  <CtaBand />
+</Base>
+
+<style>
+  .grid {
+    list-style: none;
+    margin: 0 0 var(--space-6);
+    padding: 0;
+    display: grid;
+    gap: var(--space-5);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  }
+  .not-sure {
+    max-width: var(--width-prose);
+  }
+</style>

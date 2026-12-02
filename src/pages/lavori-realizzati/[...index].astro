@@ -1,0 +1,32 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ProjectGallery from '../../components/ProjectGallery.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { publicProjects, hasGallery } from '../../lib/site.ts';
+import { business } from '../../config/business.ts';
+
+/*
+ * Rest route so the gallery page is only generated when there is at least one publishable project.
+ * With no approved projects, /lavori-realizzati/ does not exist in the build and is not in the menu or sitemap.
+ */
+export const getStaticPaths = (() => (hasGallery ? [{ params: { index: undefined } }] : [])) satisfies GetStaticPaths;
+---
+
+<Base
+  title="Lavori realizzati"
+  description={`Lavori di posa di mattoni, murature e lavori edili realizzati ad ${business.coverage.label}: richiesta, lavoro svolto e risultato.`}
+>
+  <PageHero
+    eyebrow="Lavori realizzati"
+    title="Lavori realizzati"
+    lead="Per ogni lavoro trovi la località, cosa chiedeva il cliente, cosa abbiamo fatto e cosa è cambiato."
+  />
+  <section class="section" aria-label="Elenco dei lavori">
+    <div class="wrap">
+      <ProjectGallery projects={publicProjects} filters headingLevel="h2" />
+    </div>
+  </section>
+  <CtaBand title="Hai un lavoro simile?" />
+</Base>

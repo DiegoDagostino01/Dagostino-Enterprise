@@ -1,0 +1,127 @@
+---
+import Logo from './Logo.astro';
+import { business } from '../config/business.ts';
+import { mainLinks, serviceLinks, contactChannels } from '../lib/site.ts';
+
+const year = new Date().getFullYear();
+const { legal, privacy, contact } = business;
+---
+
+<footer class="site-footer on-dark">
+  <div class="course" aria-hidden="true"></div>
+  <div class="wrap grid">
+    <div class="about">
+      <a class="brand" href="/">
+        <Logo />
+        <span>{business.name}</span>
+      </a>
+      <p>Posa di mattoni e laterizi, murature interne ed esterne e lavori edili generali.</p>
+      <p>Sede: {business.base.label}. Zona di intervento: {business.coverage.label}.</p>
+    </div>
+
+    <nav aria-label="Servizi (piè di pagina)">
+      <h2>Servizi</h2>
+      <ul>{serviceLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+    </nav>
+
+    <nav aria-label="Sito">
+      <h2>Sito</h2>
+      <ul>{mainLinks.filter((l) => l.href !== '/servizi/').map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+    </nav>
+
+    {
+      contactChannels.length > 0 && (
+        <div>
+          <h2>Contatti</h2>
+          <ul>
+            {contactChannels.map((c) => (
+              <li>
+                <a href={c.href}>{c.display}</a>
+              </li>
+            ))}
+          </ul>
+          {contact.hours && <p>{contact.hours}</p>}
+        </div>
+      )
+    }
+  </div>
+
+  <div class="wrap legal">
+    <p>
+      © {year} {legal.legalName ?? business.name}
+      {legal.partitaIva && <> · P. IVA {legal.partitaIva}</>}
+      {legal.registeredAddress && <> · {legal.registeredAddress}</>}
+    </p>
+    {privacy.noticeUrl && <p><a href={privacy.noticeUrl}>Informativa privacy</a></p>}
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--color-carbone);
+    color: var(--color-on-dark-soft);
+    font-size: var(--text-sm);
+  }
+  .site-footer .course {
+    background-color: var(--color-carbone);
+  }
+  .grid {
+    display: grid;
+    gap: var(--space-6);
+    padding-block: var(--space-7) var(--space-6);
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  }
+  .about {
+    grid-column: span 2;
+    max-width: 26rem;
+  }
+  @media (max-width: 40em) {
+    .about {
+      grid-column: auto;
+    }
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+    color: var(--color-on-dark);
+    font-family: var(--font-display);
+    font-weight: 760;
+    font-size: var(--text-lg);
+    text-decoration: none;
+    --logo-size: 44px;
+  }
+  .brand :global(img) {
+    background: var(--color-calce);
+    border-radius: var(--radius-s);
+    padding: 3px;
+  }
+  h2 {
+    font-size: var(--text-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-on-dark);
+    margin-bottom: var(--space-3);
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-2);
+  }
+  a {
+    color: var(--color-on-dark);
+  }
+  .legal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-5);
+    padding-block: var(--space-4) var(--space-6);
+    border-top: 1px solid rgb(244 239 232 / 0.15);
+  }
+  .legal p {
+    margin: 0;
+  }
+</style>

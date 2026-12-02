@@ -1,0 +1,36 @@
+---
+import { contactChannels } from '../lib/site.ts';
+
+interface Props {
+  intro?: string;
+}
+const { intro } = Astro.props;
+---
+
+{
+  contactChannels.length > 0 && (
+    <div class="contact-options">
+      {intro && <p>{intro}</p>}
+      <ul>
+        {contactChannels.map((c) => (
+          <li>
+            <a class="button button--ghost" href={c.href} rel={c.kind === 'whatsapp' ? 'noopener' : undefined}>
+              {c.label}: {c.display}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+<style>
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+</style>
